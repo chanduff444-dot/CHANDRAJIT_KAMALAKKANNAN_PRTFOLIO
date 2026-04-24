@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chandu's World 🍂</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{background:#1a0a02;font-family:'Nunito',sans-serif;}
+canvas{display:block;position:fixed;top:0;left:0;z-index:0;}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:300;background:linear-gradient(160deg,#12050100%,#2a100650%,#10082010 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1s;}
+#intro h1{font-family:'Fredoka One',cursive;font-size:clamp(2.8rem,9vw,5.8rem);background:linear-gradient(120deg,#ff9a40,#ffcc44,#ff6eb4,#9b6dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;line-height:1.05;filter:drop-shadow(0 0 28px rgba(255,140,50,.4));}
+.isub{color:rgba(255,200,130,.55);font-size:.85rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;}
+.crow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+.ck{background:rgba(255,160,60,.07);border:1px solid rgba(255,180,80,.18);border-radius:10px;padding:8px 14px;color:rgba(255,210,150,.8);font-size:.78rem;font-weight:800;}
+.ck em{font-size:1rem;font-style:normal;display:block;margin-bottom:2px;}
+.dhint{color:rgba(255,180,100,.38);font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;}
+.zchips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+.zc{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:50px;padding:5px 12px;color:rgba(255,255,255,.65);font-size:.73rem;font-weight:800;}
+#pbtn{background:linear-gradient(135deg,#ff6e18,#ff3080);border:none;border-radius:50px;color:#fff;font-family:'Fredoka One',cursive;font-size:1.15rem;padding:14px 42px;cursor:pointer;letter-spacing:1px;box-shadow:0 8px 28px rgba(255,80,30,.5);transition:transform .2s,box-shadow .2s;}
+#pbtn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 38px rgba(255,80,30,.7);}
+
+/* HUD */
+.hel{opacity:0;transition:opacity .7s;}
+.hel.on{opacity:1;}
+#music{position:fixed;top:14px;left:14px;z-index:50;background:rgba(6,3,1,.9);backdrop-filter:blur(20px);border:1px solid rgba(255,180,80,.15);border-radius:13px;padding:10px 16px;display:flex;align-items:center;gap:11px;min-width:185px;}
+.mn{font-size:.95rem;animation:nb 1.3s ease-in-out infinite alternate;}
+@keyframes nb{from{transform:rotate(-13deg) scale(.92);}to{transform:rotate(13deg) scale(1.08);}}
+.mtxt .ml{font-size:.56rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,190,90,.42);display:block;margin-bottom:1px;}
+.mtxt .ms{font-size:.82rem;font-weight:800;color:rgba(255,200,120,.88);}
+.mpulse{width:6px;height:6px;border-radius:50%;background:#ff9a4a;flex-shrink:0;animation:pu 1.3s ease-in-out infinite;}
+@keyframes pu{0%,100%{opacity:.3;transform:scale(.7);}50%{opacity:1;transform:scale(1.3);}}
+#spdo{position:fixed;bottom:14px;right:14px;z-index:50;background:rgba(6,3,1,.85);backdrop-filter:blur(14px);border:1px solid rgba(255,180,80,.14);border-radius:12px;padding:9px 14px;text-align:center;}
+.sv{font-family:'Fredoka One',cursive;font-size:1.6rem;color:rgba(255,200,120,.92);line-height:1;}
+.sl2{font-size:.55rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,190,90,.3);}
+#rmenu{position:fixed;right:13px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:7px;}
+.rb{width:42px;height:42px;border-radius:12px;background:rgba(6,3,1,.82);backdrop-filter:blur(12px);border:1px solid rgba(255,180,80,.16);display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;transition:all .2s;color:#fff;}
+.rb:hover{background:rgba(255,120,40,.22);border-color:rgba(255,180,80,.42);}
+#zbanner{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-6px);z-index:50;background:rgba(6,3,1,.9);backdrop-filter:blur(16px);border:1px solid rgba(255,180,80,.18);border-radius:50px;padding:8px 20px;color:rgba(255,210,145,.92);font-weight:800;font-size:.8rem;letter-spacing:1px;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;}
+#zbanner.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#hud{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:50;}
+.hk{background:rgba(6,3,1,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,180,80,.16);border-radius:8px;color:rgba(255,200,120,.72);font-size:.68rem;font-weight:800;padding:6px 11px;}
+#minimap{position:fixed;bottom:14px;left:14px;z-index:50;width:148px;height:148px;background:rgba(6,3,1,.86);backdrop-filter:blur(16px);border:1px solid rgba(255,180,80,.18);border-radius:15px;overflow:hidden;}
+#mmc{width:100%;height:100%;}
+
+/* PANEL */
+#panel{position:fixed;right:0;top:0;height:100%;width:430px;max-width:96vw;background:rgba(5,3,1,.97);backdrop-filter:blur(32px);border-left:1px solid rgba(255,180,80,.08);transform:translateX(100%);transition:transform .45s cubic-bezier(.16,1,.3,1);z-index:200;overflow-y:auto;}
+#panel.open{transform:translateX(0);}
+#pcls{position:sticky;top:0;float:right;margin:13px;background:rgba(255,120,40,.12);border:1px solid rgba(255,180,80,.18);border-radius:50%;width:35px;height:35px;color:rgba(255,200,120,.72);font-size:.9rem;cursor:pointer;transition:all .2s;}
+#pcls:hover{background:rgba(255,120,40,.28);}
+.pi{padding:18px;}
+.ph{border-radius:15px;padding:24px 20px;margin-bottom:16px;}
+.pemo{font-size:2.2rem;margin-bottom:7px;}
+.ptit{font-family:'Fredoka One',cursive;font-size:1.7rem;color:#fff;line-height:1.05;margin-bottom:3px;}
+.psub{font-size:.65rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.35);}
+.sl3{font-size:.62rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:rgba(255,190,80,.35);margin-bottom:8px;display:block;margin-top:16px;}
+.pb{color:rgba(255,215,160,.55);font-size:.84rem;line-height:1.85;margin-bottom:8px;}
+.pb strong{color:rgba(255,215,160,.88);}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.ri{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:12px;}
+.re{font-size:1.15rem;margin-bottom:3px;}.rn{font-size:.76rem;font-weight:800;color:#fff;margin-bottom:1px;}
+.rs{font-size:.62rem;color:rgba(255,255,255,.3);font-weight:600;}
+.edu{background:rgba(255,180,60,.06);border:1px solid rgba(255,180,60,.14);border-radius:11px;padding:13px;display:flex;gap:11px;align-items:center;margin-bottom:7px;}
+.edu-i{font-size:1.5rem;flex-shrink:0;}
+.edu-n{font-size:.82rem;font-weight:800;color:rgba(255,215,160,.88);margin-bottom:1px;}
+.edu-s{font-size:.68rem;color:rgba(255,190,90,.5);font-weight:700;}
+.edu-b{background:rgba(255,200,60,.14);border:1px solid rgba(255,200,60,.28);border-radius:50px;padding:2px 9px;font-size:.65rem;font-weight:800;color:#ffcc44;margin-top:4px;display:inline-block;}
+.pc{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.055);border-radius:12px;padding:14px;margin-bottom:8px;transition:all .22s;}
+.pc:hover{background:rgba(255,120,40,.06);border-color:rgba(255,180,80,.16);}
+.pt2{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.pn{font-family:'Fredoka One',cursive;font-size:.98rem;color:#fff;}
+.pbg{font-size:.58rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:50px;}
+.pd{color:rgba(255,215,160,.45);font-size:.76rem;line-height:1.72;margin-bottom:8px;}
+.tags{display:flex;flex-wrap:wrap;gap:4px;}
+.tag{font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:50px;}
+.tp{background:rgba(255,100,160,.1);color:#ff7eb4;border:1px solid rgba(255,100,160,.18);}
+.tc{background:rgba(60,190,255,.1);color:#55d0ff;border:1px solid rgba(60,190,255,.16);}
+.tg{background:rgba(70,210,140,.1);color:#55dda8;border:1px solid rgba(70,210,140,.16);}
+.ta{background:rgba(255,185,50,.1);color:#ffcc44;border:1px solid rgba(255,185,50,.18);}
+.tv{background:rgba(150,110,255,.1);color:#b38fff;border:1px solid rgba(150,110,255,.18);}
+.sg{margin-bottom:12px;}.sgt{font-size:.7rem;font-weight:800;color:rgba(255,210,140,.62);margin-bottom:5px;display:flex;align-items:center;gap:5px;}
+.sdr{display:flex;flex-wrap:wrap;gap:4px;}
+.sd{font-size:.63rem;font-weight:700;padding:2px 8px;border-radius:50px;background:rgba(255,170,60,.07);color:rgba(255,210,140,.58);border:1px solid rgba(255,170,60,.12);}
+.cl{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:13px;text-decoration:none;margin-bottom:7px;transition:all .2s;}
+.cl:hover{background:rgba(255,120,40,.08);transform:translateX(4px);}
+.ci{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.cll{font-size:.58rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.2);display:block;margin-bottom:1px;}
+.cv{font-weight:700;color:rgba(255,210,150,.76);font-size:.82rem;}
+.cta{display:block;width:100%;text-align:center;background:linear-gradient(135deg,#ff6e18,#ff3080);color:#fff;font-family:'Fredoka One',cursive;font-size:.92rem;padding:13px;border-radius:11px;text-decoration:none;margin-top:11px;transition:all .2s;}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,80,30,.4);}
+.cbd{background:rgba(155,109,255,.07);border:1px solid rgba(155,109,255,.15);border-radius:11px;padding:13px;margin-bottom:7px;}
+.cbt{font-family:'Fredoka One',cursive;font-size:.97rem;color:rgba(200,170,255,.88);margin-bottom:3px;}
+.cbd p{font-size:.76rem;color:rgba(200,170,255,.48);line-height:1.72;}
+.sdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9b6dff;animation:pu 1.4s ease-in-out infinite;margin-right:5px;}
+#mbc{display:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:50;flex-direction:column;gap:4px;align-items:center;}
+@media(max-width:580px){#mbc{display:flex;}#panel{width:100%;height:70%;top:auto;bottom:0;border-left:none;border-top:1px solid rgba(255,180,80,.1);transform:translateY(100%);border-radius:20px 20px 0 0;}#panel.open{transform:translateY(0);}#hud,#minimap{display:none;}}
+.mb{background:rgba(6,3,1,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,180,80,.16);border-radius:9px;color:rgba(255,200,120,.8);font-size:1.1rem;width:46px;height:46px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;}
+.mbr{display:flex;gap:4px;}
+</style>
+</head>
+<body>
+<div id="intro">
+  <h1>Chandu's World 🍂</h1>
+  <p class="isub">CSE AIML · Vel Tech · AI Systems Builder</p>
+  <div class="crow">
+    <div class="ck"><em>W/↑</em>Forward</div><div class="ck"><em>S/↓</em>Reverse</div>
+    <div class="ck"><em>A/←</em>Turn Left</div><div class="ck"><em>D/→</em>Turn Right</div>
+  </div>
+  <p class="dhint">🍂 Drive close to glowing zones to explore</p>
+  <div class="zchips">
+    <div class="zc"><div style="width:7px;height:7px;border-radius:50%;background:#ff8c40"></div>About</div>
+    <div class="zc"><div style="width:7px;height:7px;border-radius:50%;background:#8855ee"></div>Projects</div>
+    <div class="zc"><div style="width:7px;height:7px;border-radius:50%;background:#ddaa00"></div>Skills</div>
+    <div class="zc"><div style="width:7px;height:7px;border-radius:50%;background:#22aa77"></div>Contact</div>
+    <div class="zc"><div style="width:7px;height:7px;border-radius:50%;background:#9b6dff"></div>Building</div>
+  </div>
+  <button id="pbtn">🚗 Start Exploring!</button>
+</div>
+<div id="music" class="hel"><div class="mn">🎵</div><div class="mtxt"><span class="ml">Now Playing</span><span class="ms">Chandu.mp3</span></div><div class="mpulse"></div></div>
+<div id="spdo" class="hel"><div class="sv" id="sv">0</div><div class="sl2">km/h</div></div>
+<div id="rmenu" class="hel"><div class="rb">☰</div><div class="rb">📍</div><div class="rb">🗺</div></div>
+<div id="zbanner"></div>
+<div id="hud" class="hel"><div class="hk">W↑</div><div class="hk">S↓</div><div class="hk">A←</div><div class="hk">D→</div></div>
+<div id="minimap" class="hel"><canvas id="mmc" width="148" height="148"></canvas></div>
+<div id="panel"><button id="pcls">✕</button><div class="pi" id="pi"></div></div>
+<div id="mbc"><div class="mb" id="mbu">▲</div><div class="mbr"><div class="mb" id="mbl">◀</div><div class="mb" id="mbd">▼</div><div class="mb" id="mbr2">▶</div></div></div>
+<canvas id="c"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ── PANEL CONTENT ──────────────────────────────────
+const PANELS={
+about:`<div class="ph" style="background:linear-gradient(135deg,rgba(255,130,40,.26),rgba(255,60,60,.1))"><div class="pemo">🧑‍💻</div><div class="ptit">Chandrajit<br/>Kamalakkannan</div><div class="psub">Chandu · CSE AIML · AI Systems Builder</div></div>
+<span class="sl3">Who I Am</span>
+<p class="pb">I'm <strong>Chandrajit</strong>, known as <strong>Chandu</strong> — a <strong>CSE AIML student</strong> and AI Systems Engineer who builds technology that works <strong>offline, autonomously, and intelligently.</strong></p>
+<p class="pb">Specializing in <strong>multi-LLM architectures</strong>, <strong>offline AI systems</strong>, and combining AI with IoT. Running 3 AI ventures + co-founding a startup while doing research-level work in health AI, agriculture and underwater AI.</p>
+<span class="sl3">Education</span>
+<div class="edu"><div class="edu-i">🎓</div><div><div class="edu-n">Vel Tech University</div><div class="edu-s">B.Tech · CSE (AIML) · Chennai, India</div><div class="edu-s">2nd Year · 2nd Semester</div><div class="edu-b">⭐ 9.4 CGPA</div></div></div>
+<span class="sl3">Ventures</span>
+<div class="rg"><div class="ri"><div class="re">🧠</div><div class="rn">AI Studio OS</div><div class="rs">Founder · Offline AI OS</div></div><div class="ri"><div class="re">⚙️</div><div class="rn">Chandu Studio</div><div class="rs">Founder · Automation</div></div><div class="ri"><div class="re">🧪</div><div class="rn">Chandu AI Lab</div><div class="rs">Founder · Research</div></div><div class="ri"><div class="re">💼</div><div class="rn">NexHire</div><div class="rs">Co-Founder · Startup</div></div></div>`,
+
+projects:`<div class="ph" style="background:linear-gradient(135deg,rgba(136,85,238,.28),rgba(80,60,220,.1))"><div class="pemo">💻</div><div class="ptit">All 10<br/>Projects</div><div class="psub">Built · Shipped · Researching</div></div>
+<div class="pc"><div class="pt2"><span class="pn">🧠 Chandu AI Studio OS</span><span class="pbg" style="background:rgba(255,200,60,.12);color:#ffcc44;border:1px solid rgba(255,200,60,.26)">⭐ CORE</span></div><p class="pd">Fully offline AI OS with multi-LLM routing & prompt-to-app builder. No cloud, no internet — describe it, it builds and runs it.</p><div class="tags"><span class="tag tp">Offline AI</span><span class="tag tc">Multi-LLM</span><span class="tag ta">RAG</span><span class="tag tv">App Gen</span></div></div>
+<div class="pc"><div class="pt2"><span class="pn">💼 NexHire</span><span class="pbg" style="background:rgba(60,190,255,.1);color:#55d0ff;border:1px solid rgba(60,190,255,.2)">🚀 STARTUP</span></div><p class="pd">AI-powered hiring platform replacing traditional screening with intelligent automated interviews and candidate evaluation.</p><div class="tags"><span class="tag tc">AI Interviewer</span><span class="tag tg">Full Stack</span><span class="tag tv">NLP</span><span class="tag ta">Analytics</span></div></div>
+<div class="pc"><div class="pt2"><span class="pn">🌿 Ayushmantra Prime</span><span class="pbg" style="background:rgba(70,210,140,.1);color:#55dda8;border:1px solid rgba(70,210,140,.18)">🌿 PRODUCT</span></div><p class="pd">Full-stack herbal wellness platform with Dr. Chutki AI doctor — herbal knowledge, e-commerce + conversational AI.</p><div class="tags"><span class="tag tg">Conv. AI</span><span class="tag tc">E-Commerce</span><span class="tag ta">Automation</span><span class="tag tp">Health AI</span></div></div>
+<div class="pc"><div class="pt2"><span class="pn">🫀 Digital Endocrine Twin</span><span class="pbg" style="background:rgba(150,110,255,.1);color:#b38fff;border:1px solid rgba(150,110,255,.18)">🔬 RESEARCH</span></div><p class="pd">Real-time physiological monitoring with AI prediction for hormonal imbalances via STM32+RTOS sensors.</p><div class="tags"><span class="tag tv">STM32</span><span class="tag tp">RTOS</span><span class="tag tc">IoT+AI</span><span class="tag ta">Prediction</span></div></div>
+<div class="pc"><div class="pt2"><span class="pn">⚙️ Chandu Studio</span><span class="pbg" style="background:rgba(255,130,40,.1);color:#ff9a55;border:1px solid rgba(255,130,40,.2)">🔧 PLATFORM</span></div><p class="pd">n8n-style automation platform — workflow orchestration, API integrations and backend automation connecting all systems.</p><div class="tags"><span class="tag ta">n8n-style</span><span class="tag tc">API Auto</span><span class="tag tg">Orchestration</span></div></div>
+<div class="pc"><div class="pt2"><span class="pn">🧪 Chandu AI Lab</span><span class="pbg" style="background:rgba(255,100,160,.1);color:#ff7eb4;border:1px solid rgba(255,100,160,.18)">🔬 LAB</span></div><p class="pd">Research layer with hybrid AI brain, experiment tracking, model evaluation and intelligence analysis systems.</p><div class="tags"><span class="tag tp">Research</span><span class="tag tv">Hybrid AI</span><span class="tag tc">Eval</span><span class="tag ta">Tracking</span></div></div>
+<div class="pc"><div class="pt2"><span class="pn">🌾 Smart Agriculture</span><span class="pbg" style="background:rgba(70,210,140,.1);color:#55dda8;border:1px solid rgba(70,210,140,.16)">🛰️ IoT+AI</span></div><p class="pd">AI + Drone + IoT for crop monitoring, disease detection (YOLO/CNN), sensor-based farming and automated spraying.</p><div class="tags"><span class="tag tg">YOLO/CNN</span><span class="tag tc">Drone AI</span><span class="tag tv">IoT</span><span class="tag ta">Sensors</span></div></div>
+<div class="pc"><div class="pt2"><span class="pn">🌊 Underwater AI System</span><span class="pbg" style="background:rgba(60,190,255,.1);color:#55d0ff;border:1px solid rgba(60,190,255,.16)">🔭 RESEARCH</span></div><p class="pd">Physics-aware AI handling light scattering, trust-aware predictions and CNN-based detection underwater.</p><div class="tags"><span class="tag tc">CNN</span><span class="tag tv">Physics AI</span><span class="tag tp">Trust AI</span><span class="tag ta">Detection</span></div></div>
+<div class="pc"><div class="pt2"><span class="pn">🧠 Multi-LLM Router</span><span class="pbg" style="background:rgba(150,110,255,.1);color:#b38fff;border:1px solid rgba(150,110,255,.16)">⚡ CORE</span></div><p class="pd">Cost-aware AI model routing with reinforcement learning for intelligent, optimized multi-model orchestration.</p><div class="tags"><span class="tag tv">RL Routing</span><span class="tag tp">LLM Opt</span><span class="tag tc">Multi-Model</span></div></div>
+<div class="pc"><div class="pt2"><span class="pn">🎓 CreditLearn</span><span class="pbg" style="background:rgba(255,200,60,.1);color:#ffcc44;border:1px solid rgba(255,200,60,.18)">📚 EDTECH</span></div><p class="pd">Credit-based learning platform with gamified progress tracking, task management and student analytics.</p><div class="tags"><span class="tag ta">EdTech</span><span class="tag tg">Analytics</span><span class="tag tc">Full Stack</span><span class="tag tv">Gamification</span></div></div>`,
+
+skills:`<div class="ph" style="background:linear-gradient(135deg,rgba(220,170,0,.26),rgba(255,130,40,.1))"><div class="pemo">🧠</div><div class="ptit">Technical<br/>Skills</div><div class="psub">AI Systems Engineer · CSE AIML</div></div>
+<p class="pb" style="font-size:.75rem;border:1px solid rgba(255,180,60,.13);border-radius:9px;padding:9px;background:rgba(255,180,60,.04)">🔥 <strong>AI Systems Engineer</strong> — offline multi-LLM architectures, automation platforms, full-stack dev & IoT-integrated intelligent systems.</p>
+<div class="sg"><div class="sgt"><span>🤖</span>AI & Machine Learning</div><div class="sdr"><span class="sd">Machine Learning</span><span class="sd">Multi-LLM Routing</span><span class="sd">Offline AI Dev</span><span class="sd">RAG Systems</span><span class="sd">Prompt Engineering</span><span class="sd">Model Evaluation</span></div></div>
+<div class="sg"><div class="sgt"><span>⚙️</span>AI Systems Engineering ⭐</div><div class="sdr"><span class="sd">System Architecture</span><span class="sd">Offline AI OS</span><span class="sd">Prompt→App Pipelines</span><span class="sd">AI Validation</span><span class="sd">Intelligent Agents</span></div></div>
+<div class="sg"><div class="sgt"><span>💻</span>Programming & Dev</div><div class="sdr"><span class="sd">Python</span><span class="sd">Full-Stack Web</span><span class="sd">HTML/CSS/JS</span><span class="sd">API Development</span><span class="sd">Backend Logic</span></div></div>
+<div class="sg"><div class="sgt"><span>🔗</span>Automation & Workflow</div><div class="sdr"><span class="sd">n8n-style Orchestration</span><span class="sd">API Automation</span><span class="sd">Event-driven Design</span></div></div>
+<div class="sg"><div class="sgt"><span>📡</span>IoT & Embedded</div><div class="sdr"><span class="sd">ESP32</span><span class="sd">STM32</span><span class="sd">RTOS</span><span class="sd">Sensor Integration</span><span class="sd">Real-time Data</span><span class="sd">IoT+AI</span></div></div>
+<div class="sg"><div class="sgt"><span>📊</span>Data & Analytics</div><div class="sdr"><span class="sd">Dashboard Dev</span><span class="sd">Data Visualization</span><span class="sd">AI Metrics</span><span class="sd">Experiment Tracking</span></div></div>`,
+
+building:`<div class="ph" style="background:linear-gradient(135deg,rgba(155,109,255,.28),rgba(80,60,220,.1))"><div class="pemo">🔭</div><div class="ptit">Currently<br/>Building</div><div class="psub">Active · In Progress · 2025</div></div>
+<span class="sl3">What I'm Working On</span>
+<div class="cbd"><div class="cbt"><span class="sdot"></span>New AI Project</div><p>Actively working on a brand new AI project pushing boundaries of intelligent systems. Details dropping soon!</p></div>
+<div class="cbd"><div class="cbt"><span class="sdot"></span>Chandu AI Studio OS — V2</div><p>Improving the offline AI OS: smarter multi-LLM routing, better RAG retrieval, expanded prompt-to-app pipeline.</p></div>
+<div class="cbd"><div class="cbt"><span class="sdot"></span>NexHire — Scaling Up</div><p>Growing the AI hiring platform, refining the interview AI, building toward a full product launch.</p></div>
+<span class="sl3">Currently Learning</span>
+<div class="rg"><div class="ri"><div class="re">🌐</div><div class="rn">3D Web / Three.js</div><div class="rs">Interactive worlds</div></div><div class="ri"><div class="re">🤖</div><div class="rn">Advanced LLM</div><div class="rs">Latest techniques</div></div><div class="ri"><div class="re">🏗️</div><div class="rn">System Scaling</div><div class="rs">Production AI arch</div></div><div class="ri"><div class="re">🌾</div><div class="rn">Drone + AI</div><div class="rs">Smart agriculture</div></div></div>`,
+
+contact:`<div class="ph" style="background:linear-gradient(135deg,rgba(34,170,119,.26),rgba(0,160,160,.1))"><div class="pemo">📬</div><div class="ptit">Let's Build<br/>Together</div><div class="psub">Always Open · CSE AIML · Chennai</div></div>
+<span class="sl3">Get In Touch</span>
+<p class="pb">Open to collaborations, research projects, startup ideas, or a great conversation about AI, automation and intelligent systems.</p>
+<a href="mailto:chanduff444@gmail.com" class="cl"><div class="ci" style="background:rgba(255,100,160,.12)">📧</div><div><span class="cll">Email</span><span class="cv">chanduff444@gmail.com</span></div></a>
+<a href="https://github.com/chanduff444-dot" target="_blank" class="cl"><div class="ci" style="background:rgba(60,190,255,.1)">🐙</div><div><span class="cll">GitHub</span><span class="cv">github.com/chanduff444-dot</span></div></a>
+<span class="sl3">Currently At</span>
+<div class="edu"><div class="edu-i">🏫</div><div><div class="edu-n">Vel Tech University</div><div class="edu-s">Chennai, Tamil Nadu, India</div><div class="edu-s">B.Tech CSE (AIML) · 2nd Year</div></div></div>
+<a href="mailto:chanduff444@gmail.com" class="cta">📬 Send a Message</a>`
+};
+
+// ── THREE.JS ───────────────────────────────────────
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.08;
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0xa05828,0.0075);
+scene.background=new THREE.Color(0x8a4820);
+
+const camera=new THREE.PerspectiveCamera(52,window.innerWidth/window.innerHeight,0.1,400);
+camera.position.set(0,16,22);
+
+// LIGHTS
+const hemi=new THREE.HemisphereLight(0xffd060,0x602808,0.72);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffcc55,1.25);
+sun.position.set(38,72,28);sun.castShadow=true;
+sun.shadow.mapSize.width=2048;sun.shadow.mapSize.height=2048;
+sun.shadow.camera.near=0.5;sun.shadow.camera.far=250;
+sun.shadow.camera.left=sun.shadow.camera.bottom=-115;sun.shadow.camera.right=sun.shadow.camera.top=115;
+scene.add(sun);
+const fill=new THREE.DirectionalLight(0x5522cc,0.6);fill.position.set(-42,22,-38);scene.add(fill);
+const amb=new THREE.AmbientLight(0xff7722,0.18);scene.add(amb);
+
+// HELPERS
+const M=(c,o={})=>new THREE.MeshLambertMaterial({color:c,flatShading:true,...o});
+const BX=(w,h,d,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.castShadow=true;m.receiveShadow=true;return m;};
+const CY=(rt,rb,h,s,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s),M(c));m.castShadow=true;return m;};
+const SP=(r,s,c)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,s,s),M(c));m.castShadow=true;return m;};
+const CN=(r,h,s,c)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,s),M(c));m.castShadow=true;return m;};
+
+const COLLIDERS=[];
+function addCol(x,z,r){COLLIDERS.push({x,z,r});}
+
+// ── GROUND — visible hex/tile pattern ─────────────
+// Base warm orange ground
+const baseGround=new THREE.Mesh(new THREE.PlaneGeometry(260,260),M(0x9a4e1a));
+baseGround.rotation.x=-Math.PI/2;baseGround.receiveShadow=true;scene.add(baseGround);
+
+// Tile grid — slightly lighter squares
+const TILE=5.5,HALF=65;
+for(let tx=-HALF;tx<=HALF;tx+=TILE){
+  for(let tz=-HALF;tz<=HALF;tz+=TILE){
+    if(Math.random()<.12)continue; // skip a few for variation
+    const col=Math.random()>.5?0xa05422:0x8a4418;
+    const tile=new THREE.Mesh(new THREE.PlaneGeometry(TILE-.28,TILE-.28),M(col));
+    tile.rotation.x=-Math.PI/2;tile.position.set(tx,.004,tz);tile.receiveShadow=true;scene.add(tile);
+  }
+}
+
+// ── WATER ──────────────────────────────────────────
+const waterGeo=new THREE.PlaneGeometry(55,40,14,10);
+const wPos2=waterGeo.attributes.position;
+for(let i=0;i<wPos2.count;i++)wPos2.setZ(i,Math.random()*.1-.05);
+const waterMesh=new THREE.Mesh(waterGeo,new THREE.MeshLambertMaterial({color:0x1a7899,transparent:true,opacity:.82,flatShading:true}));
+waterMesh.rotation.x=-Math.PI/2;waterMesh.position.set(-60,.1,42);scene.add(waterMesh);
+// Shore
+for(let i=0;i<16;i++){
+  const a=Math.random()*Math.PI*2,r=24+Math.random()*6;
+  const rock=SP(.3+Math.random()*.5,4,0x6a5030);
+  rock.position.set(-60+Math.cos(a)*r,.14,42+Math.sin(a)*r*.72);
+  rock.scale.y=.45+Math.random()*.3;scene.add(rock);
+}
+// Lily pads
+[[-54,38],[-62,44],[-57,52],[-68,48],[-51,46],[-65,36]].forEach(([lx,lz])=>{
+  const lily=new THREE.Mesh(new THREE.CylinderGeometry(.5+Math.random()*.3,.5,.07,8),M(0x1a5c2a));
+  lily.position.set(lx,.17,lz);scene.add(lily);
+});
+
+// ── CURVED WHITE ROAD PATH ─────────────────────────
+// Winding path connecting zones — thin white ribbon on ground
+const pathPoints=[
+  [0,8],[4,3],[10,-4],[16,-14],[22,-22], // toward projects zone
+  [0,8],[-4,3],[-10,-4],[-16,-14],[-22,-22], // toward about zone
+  [0,8],[8,12],[18,22],[24,28], // toward skills
+  [0,8],[-8,12],[-18,22],[-24,28], // toward contact
+  [0,8],[0,-12],[0,-24],[0,-36], // toward building
+];
+function addPathSegment(x1,z1,x2,z2){
+  const dx=x2-x1,dz=z2-z1;
+  const len=Math.sqrt(dx*dx+dz*dz);
+  const ang=Math.atan2(dx,dz);
+  const seg=new THREE.Mesh(new THREE.PlaneGeometry(.55,len),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.65}));
+  seg.rotation.x=-Math.PI/2;seg.rotation.z=-ang;
+  seg.position.set((x1+x2)/2,.008,(z1+z2)/2);scene.add(seg);
+}
+// Draw path segments
+[[0,8,4,2],[4,2,10,-5],[10,-5,18,-14],[18,-14,24,-22]].forEach(s=>addPathSegment(...s));
+[[0,8,-4,2],[-4,2,-10,-5],[-10,-5,-18,-14],[-18,-14,-24,-22]].forEach(s=>addPathSegment(...s));
+[[0,8,8,14],[8,14,18,22],[18,22,24,28]].forEach(s=>addPathSegment(...s));
+[[0,8,-8,14],[-8,14,-18,22],[-18,22,-24,28]].forEach(s=>addPathSegment(...s));
+[[0,8,0,-10],[0,-10,0,-22],[0,-22,0,-36]].forEach(s=>addPathSegment(...s));
+
+// ── PIXEL-FONT 3D EXTRUDED LETTERS "CHANDU" ───────
+// Exactly like Bruno Simon — tall, white-cream, extruded
+const PF={
+  C:[[0,1,1,1,0],[1,0,0,0,1],[1,0,0,0,0],[1,0,0,0,0],[1,0,0,0,0],[1,0,0,0,1],[0,1,1,1,0]],
+  H:[[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[1,1,1,1,1],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1]],
+  A:[[0,0,1,0,0],[0,1,0,1,0],[1,0,0,0,1],[1,1,1,1,1],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1]],
+  N:[[1,0,0,0,1],[1,1,0,0,1],[1,0,1,0,1],[1,0,1,0,1],[1,0,0,1,1],[1,0,0,0,1],[1,0,0,0,1]],
+  D:[[1,1,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,1,0],[1,1,1,0,0]],
+  U:[[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[0,1,1,1,0]],
+};
+const LCELL=0.78, LDEPTH=1.55, LCOLOR=0xddd8d0;
+// Slight bottom color for 3D look
+const LCOLOR_SIDE=0xb8b0a8;
+
+function makePixelLetter(letter,ox,oz){
+  const grid=PF[letter];if(!grid)return;
+  const rows=grid.length,cols=grid[0].length;
+  grid.forEach((row,ri)=>{
+    row.forEach((v,ci)=>{
+      if(!v)return;
+      // Front face (XY plane, depth in Z)
+      const b=new THREE.Mesh(
+        new THREE.BoxGeometry(LCELL-.04,LCELL-.04,LDEPTH),
+        [M(LCOLOR),M(LCOLOR),M(LCOLOR_SIDE),M(LCOLOR_SIDE),M(LCOLOR),M(LCOLOR_SIDE)]
+      );
+      b.position.set(
+        ox+ci*LCELL-(cols-1)*LCELL/2,
+        (rows-1-ri)*LCELL+LCELL/2,
+        oz
+      );
+      b.castShadow=true;b.receiveShadow=true;scene.add(b);
+    });
+  });
+}
+
+// Place CHANDU — south of spawn, visible to camera
+const LSPACING=4.8;
+const LTOTAL='CHANDU'.length*LSPACING;
+const LSTART=-LTOTAL/2+LSPACING/2;
+'CHANDU'.split('').forEach((l,i)=>makePixelLetter(l,LSTART+i*LSPACING,22));
+
+// Letter shadow/base plate
+const lBase=new THREE.Mesh(new THREE.BoxGeometry(LTOTAL+3,0.18,4),M(0x7a3c10));
+lBase.position.set(0,.09,22);lBase.receiveShadow=true;scene.add(lBase);
+
+// ── PURPLE CRYSTAL SPIKES (exactly like screenshot) ─
+const crystalLights=[];
+function makeCrystal(x,z,sc=1){
+  const g=new THREE.Group();
+  const col=0xaa44ff;
+  const mat=new THREE.MeshBasicMaterial({color:col});
+  // Main tall spike
+  const tip=new THREE.Mesh(new THREE.ConeGeometry(.2*sc,2.4*sc,4),mat);
+  tip.position.y=1.2*sc;g.add(tip);
+  // Secondary smaller spikes
+  for(let i=0;i<3;i++){
+    const a=i/3*Math.PI*2+Math.random()*.5;
+    const sr=.25+Math.random()*.2;
+    const spike=new THREE.Mesh(new THREE.ConeGeometry(.12*sc,1.2*sc,4),mat);
+    spike.position.set(Math.cos(a)*sr*sc,.6*sc,Math.sin(a)*sr*sc);
+    spike.rotation.z=(Math.random()-.5)*.6;spike.rotation.x=(Math.random()-.5)*.4;
+    g.add(spike);
+  }
+  // Base gem shard
+  const base=new THREE.Mesh(new THREE.OctahedronGeometry(.18*sc,0),mat);
+  base.scale.y=.5;base.position.y=.1*sc;g.add(base);
+  // Glow light
+  const pt=new THREE.PointLight(0x9933ff,1.4,7);pt.position.y=1*sc;g.add(pt);
+  g.position.set(x,0,z);scene.add(g);
+  crystalLights.push({light:pt,base:1.4,phase:Math.random()*Math.PI*2});
+  addCol(x,z,.4*sc);
+}
+// Scatter crystals around world
+[[-15,5],[15,5],[-6,-3],[6,-3],[-20,18],[20,18],[-35,-12],[35,-12],
+ [0,15],[-8,-15],[8,-15],[-28,8],[28,8],[0,-20],[-18,-28],[18,-28],
+ [-40,5],[40,5],[-5,32],[5,32]].forEach(([cx,cz])=>{
+  const nz=Math.abs(cx)<5&&Math.abs(cz)<12;
+  if(!nz)makeCrystal(cx,cz,.7+Math.random()*.7);
+});
+
+// ── MICRO-SPHERE TREES — salmon/pink like screenshot ─
+// Bruno Simon trees are pinkish-salmon, not red/green
+const LEAF_SETS=[
+  [0xdd6655,0xee8866,0xff9977,0xcc5544], // salmon-pink (main)
+  [0xcc4444,0xee6655,0xff7766,0xbb3333], // reddish-pink
+  [0xeeaa44,0xffbb55,0xddaa33,0xcc9933], // amber-gold
+  [0xcc8844,0xdd9955,0xee9944,0xbb7733], // burnt sienna
+  [0xff9966,0xeeaa77,0xdd8855,0xffaa88], // peach
+];
+const TRUNK_COLS=[0x6644cc,0x7755dd,0x5533bb,0x8866dd,0x4422bb];
+
+function makeTree(x,z,sc=1,ci=-1){
+  const g=new THREE.Group();
+  const tc=TRUNK_COLS[Math.floor(Math.random()*TRUNK_COLS.length)];
+  const trunk=CY(.1*sc,.18*sc,2.8*sc,5,tc);trunk.position.y=1.4*sc;g.add(trunk);
+  // Fork branches
+  for(let b=0;b<2;b++){
+    const ba=b===0?-.38:.38;
+    const br=CY(.06*sc,.09*sc,.85*sc,5,tc);
+    br.position.set(Math.sin(ba)*.28*sc,2.1*sc,0);br.rotation.z=ba*.75;g.add(br);
+  }
+  const cols=LEAF_SETS[ci>=0?ci:Math.floor(Math.random()*LEAF_SETS.length)];
+  const clY=3.5*sc,spread=2.3*sc;
+  // Micro-spheres — the Bruno Simon leaf style
+  const count=55+Math.floor(Math.random()*35);
+  for(let i=0;i<count;i++){
+    const r=.09+Math.random()*.16;
+    const c=cols[Math.floor(Math.random()*cols.length)];
+    const leaf=SP(r*sc,4,c);
+    const ang=Math.random()*Math.PI*2;const rad=Math.random()*spread;const ht=(Math.random()-.32)*spread*.95;
+    leaf.position.set(Math.cos(ang)*rad,clY+ht,Math.sin(ang)*rad);g.add(leaf);
+  }
+  // Dense core
+  for(let i=0;i<16;i++){
+    const c=cols[0];const r=.13+Math.random()*.13;
+    const leaf=SP(r*sc,4,c);
+    leaf.position.set((Math.random()-.5)*.85*sc,clY+(Math.random()-.2)*sc,(Math.random()-.5)*.85*sc);g.add(leaf);
+  }
+  // Fallen leaves
+  for(let i=0;i<6;i++){
+    const fl=SP(.08,3,cols[Math.floor(Math.random()*cols.length)]);
+    fl.scale.y=.22;fl.position.set((Math.random()-.5)*2.5*sc,.07,(Math.random()-.5)*2.5*sc);g.add(fl);
+  }
+  g.position.set(x,0,z);g.rotation.y=Math.random()*Math.PI*2;scene.add(g);
+  addCol(x,z,1.0*sc);
+}
+
+// ── GRASS CLUSTERS ─────────────────────────────────
+const GC2=[0x4a7a10,0x5a8a18,0x3e6e0c,0x688820,0x336610,0x78a020];
+function makeGrass(x,z,n=16,sc=1){
+  const g=new THREE.Group();
+  const bc=GC2[Math.floor(Math.random()*GC2.length)];
+  const base=SP(.36+Math.random()*.28,5,bc);base.scale.y=.68;base.position.y=.26;g.add(base);
+  for(let i=0;i<n;i++){
+    const c=GC2[Math.floor(Math.random()*GC2.length)];const h=.52+Math.random()*.88;
+    const blade=CY(0,.06+Math.random()*.08,h,4,c);
+    blade.position.set((Math.random()-.5)*1.55*sc,h/2,(Math.random()-.5)*1.55*sc);
+    blade.rotation.z=(Math.random()-.5)*.5;g.add(blade);
+    if(Math.random()>.42){const top=SP(.06,3,c);top.position.copy(blade.position);top.position.y+=h*.52;g.add(top);}
+  }
+  // Tall accent spikes
+  for(let i=0;i<5;i++){
+    const c=GC2[Math.floor(Math.random()*GC2.length)];const h=1.1+Math.random()*.75;
+    const sp=CY(0,.05,h,4,c);sp.position.set((Math.random()-.5)*1.1*sc,h/2,(Math.random()-.5)*1.1*sc);
+    sp.rotation.z=(Math.random()-.5)*.38;g.add(sp);
+  }
+  g.position.set(x,0,z);scene.add(g);
+}
+
+// ── ROCKS ──────────────────────────────────────────
+const RCOLS=[0x7a6a50,0x8a7a60,0x6a5a40,0x9a8870];
+function makeRock(x,z,sc=1){
+  const g=new THREE.Group();
+  const r1=SP(.32+Math.random()*.26,5,RCOLS[Math.floor(Math.random()*RCOLS.length)]);
+  r1.scale.set(1,.52+Math.random()*.3,.82+Math.random()*.28);g.add(r1);
+  for(let i=0;i<2;i++){
+    const r=SP(.1+Math.random()*.16,4,RCOLS[Math.floor(Math.random()*RCOLS.length)]);
+    r.position.set((Math.random()-.5)*.55,Math.random()*.05,(Math.random()-.5)*.55);r.scale.y=.48;g.add(r);
+  }
+  g.position.set(x,.08,z);g.scale.setScalar(sc);g.rotation.y=Math.random()*Math.PI*2;scene.add(g);
+  addCol(x,z,.48*sc);
+}
+
+// ── CRATE STACKS (like screenshot) ─────────────────
+function makeCrates(x,z,ry=0){
+  const g=new THREE.Group();
+  const cols=[0xbb5522,0xaa4418,0xcc6633,0x993311];
+  // Bottom layer 2x2
+  for(let cx=0;cx<2;cx++){for(let cz=0;cz<2;cz++){
+    const b=BX(1.1,1.1,1.1,cols[Math.floor(Math.random()*cols.length)]);
+    b.position.set(cx*1.15-.575,.55,cz*1.15-.575);
+    // Add crate lines
+    const lines=BX(1.12,0.05,1.12,0x882200);lines.position.copy(b.position);lines.position.y+=.3;g.add(lines);
+    g.add(b);
+  }}
+  // Top single crate
+  const top=BX(1.1,1.1,1.1,cols[1]);top.position.set(0,1.65,0);g.add(top);
+  const tl=BX(1.12,0.05,1.12,0x882200);tl.position.set(0,1.95,0);g.add(tl);
+  g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+  addCol(x,z,1.4);
+}
+// Place crates
+makeCrates(20,16,0.4);makeCrates(22,22,-0.3);makeCrates(-22,16,1.0);
+makeCrates(30,-5,0.2);makeCrates(-30,-5,-0.5);makeCrates(12,30,0.8);
+
+// ── LANTERNS ───────────────────────────────────────
+const lanternLts=[];
+function makeLantern(x,z){
+  const g=new THREE.Group();
+  const post=CY(.042,.058,2.2,6,0x382206);post.position.y=1.1;g.add(post);
+  const arm=BX(.52,.058,.058,0x382206);arm.position.set(.24,2.32,0);g.add(arm);
+  const body=BX(.36,.4,.36,0x7a5a20);body.position.set(.52,2.14,0);g.add(body);
+  const glass=new THREE.Mesh(new THREE.BoxGeometry(.24,.28,.24),new THREE.MeshBasicMaterial({color:0xffaa22,transparent:true,opacity:.9}));
+  glass.position.set(.52,2.14,0);g.add(glass);
+  const cap=CN(.22,.24,4,0x483006);cap.position.set(.52,2.4,0);g.add(cap);
+  const drip=CN(.09,.16,4,0x483006);drip.rotation.x=Math.PI;drip.position.set(.52,1.9,0);g.add(drip);
+  const pt=new THREE.PointLight(0xffaa33,1.3,9.5);pt.position.set(.52,2.14,0);g.add(pt);
+  g.position.set(x,0,z);scene.add(g);
+  lanternLts.push({light:pt,base:1.3,phase:Math.random()*Math.PI*2});
+  addCol(x,z,.38);
+}
+
+// ── FENCES ─────────────────────────────────────────
+function makeFence(x,z,len,angle=0){
+  const g=new THREE.Group();
+  const posts=Math.floor(len/2.1)+1;
+  for(let i=0;i<posts;i++){
+    const post=CY(.065,.085,1.45,5,0x6b4010);post.position.set(i*2.1,.725,0);g.add(post);
+    const ptop=CN(.095,.2,5,0x5a3008);ptop.position.set(i*2.1,1.52,0);g.add(ptop);
+  }
+  for(let r=0;r<2;r++){
+    const rail=BX((posts-1)*2.1,.075,.065,0x7a5018);rail.position.set((posts-1)*1.05,.38+r*.52,0);g.add(rail);
+  }
+  g.position.set(x,0,z);g.rotation.y=angle;scene.add(g);
+  const cos=Math.cos(angle),sin=Math.sin(angle);
+  for(let i=0;i<posts-1;i++){
+    const mx=(i+.5)*2.1;addCol(x+cos*mx,z+sin*mx,.38);
+  }
+}
+
+// ── BENCHES ────────────────────────────────────────
+function makeBench(x,z,ry=0){
+  const g=new THREE.Group();
+  const seat=BX(2.2,.12,.68,0x6b4010);seat.position.y=.64;g.add(seat);
+  const back=BX(2.2,.5,.1,0x6b4010);back.position.set(0,.96,-.28);g.add(back);
+  [-0.84,.84].forEach(px=>{const leg=BX(.1,.64,.58,0x4a2c08);leg.position.set(px,.32,0);g.add(leg);});
+  g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);addCol(x,z,.8);
+}
+
+// ── DIRECTIONAL SIGNS (like screenshot) ────────────
+function makeSign(x,z,text,angle,col=0xff8c40){
+  const g=new THREE.Group();
+  const post=CY(.07,.09,3,6,0x5a3808);post.position.y=1.5;g.add(post);
+  const sc2=document.createElement('canvas');sc2.width=320;sc2.height=88;
+  const ctx=sc2.getContext('2d');
+  ctx.fillStyle='#'+col.toString(16).padStart(6,'0');ctx.fillRect(0,0,320,88);
+  ctx.fillStyle='rgba(0,0,0,.48)';ctx.fillRect(0,0,320,88);
+  ctx.fillStyle='#fff';ctx.font='bold 30px Fredoka One,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,160,44);
+  const tex=new THREE.CanvasTexture(sc2);
+  const board=new THREE.Mesh(new THREE.BoxGeometry(3.2,.88,.14),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+  board.position.y=3.5;g.add(board);
+  // Little flag on top
+  const flag=new THREE.Mesh(new THREE.BoxGeometry(.22,.22,.08),new THREE.MeshBasicMaterial({color:col}));
+  flag.position.set(.2,3.98,0);g.add(flag);
+  g.position.set(x,0,z);g.rotation.y=angle;scene.add(g);
+}
+
+// ── ZONE PLATFORMS ─────────────────────────────────
+const ZONES=[
+  {id:'about',   label:'👤 About Me', x:-28,z:-26,col:0xff8c40,lc:0xffaa66},
+  {id:'projects',label:'💻 Projects', x: 28,z:-26,col:0x8855ee,lc:0xaa77ff},
+  {id:'skills',  label:'🧠 Skills',   x: 28,z: 28,col:0xddaa00,lc:0xffcc44},
+  {id:'contact', label:'📬 Contact',  x:-28,z: 28,col:0x22aa77,lc:0x44ddaa},
+  {id:'building',label:'🔭 Building', x:  0,z:-40,col:0x9b6dff,lc:0xbb99ff},
+];
+const zRings=[],zLights=[],zSigns=[];
+ZONES.forEach(z=>{
+  const g=new THREE.Group();
+  const plat=new THREE.Mesh(new THREE.CylinderGeometry(7.5,8,.52,10),M(z.col));
+  plat.position.y=.26;plat.receiveShadow=true;plat.castShadow=true;g.add(plat);
+  const inner=new THREE.Mesh(new THREE.CylinderGeometry(5.5,5.5,.1,10),M(z.col,{transparent:true,opacity:.52}));
+  inner.position.y=.56;g.add(inner);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(7.5,.2,6,24),new THREE.MeshBasicMaterial({color:z.lc}));
+  ring.rotation.x=Math.PI/2;ring.position.y=.52;g.add(ring);zRings.push({mesh:ring,phase:Math.random()*Math.PI*2});
+  for(let a=0;a<4;a++){
+    const ang=a/4*Math.PI*2+Math.PI/4;
+    const pil=CY(.16,.2,4.5,6,z.col);pil.position.set(Math.cos(ang)*5.5,2.5,Math.sin(ang)*5.5);g.add(pil);
+    const orb=new THREE.Mesh(new THREE.SphereGeometry(.32,6,6),new THREE.MeshBasicMaterial({color:z.lc}));
+    orb.position.set(Math.cos(ang)*5.5,5,Math.sin(ang)*5.5);g.add(orb);
+  }
+  const pl=new THREE.PointLight(z.lc,1.9,22);pl.position.y=3;g.add(pl);
+  zLights.push({light:pl,base:1.9,phase:Math.random()*Math.PI*2});
+  // Sign canvas
+  const sc2=document.createElement('canvas');sc2.width=512;sc2.height=178;
+  const ctx=sc2.getContext('2d');
+  ctx.fillStyle='rgba(0,0,0,.84)';ctx.fillRect(0,0,512,178);
+  ctx.fillStyle=`rgba(${(z.col>>16)&255},${(z.col>>8)&255},${z.col&255},.32)`;ctx.fillRect(0,0,512,178);
+  ctx.fillStyle='#fff';ctx.font='bold 56px Fredoka One,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(z.label,256,89);
+  const tex=new THREE.CanvasTexture(sc2);
+  const sign=new THREE.Mesh(new THREE.BoxGeometry(8.5,2.8,.2),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+  sign.position.y=7.5;sign.userData={baseY:7.5,phase:Math.random()*Math.PI*2};g.add(sign);zSigns.push(sign);
+  const sp=CY(.1,.12,6,6,0x4a2c08);sp.position.y=3;g.add(sp);
+  g.position.set(z.x,0,z.z);scene.add(g);
+  for(let a=0;a<12;a++){const ang=a/12*Math.PI*2;addCol(z.x+Math.cos(ang)*8.5,z.z+Math.sin(ang)*8.5,.6);}
+  for(let a=0;a<4;a++){const ang=a/4*Math.PI*2;makeLantern(z.x+Math.cos(ang)*10.5,z.z+Math.sin(ang)*10.5);}
+});
+
+// ── POPULATE WORLD ─────────────────────────────────
+const TREES2=[
+  [-14,-10],[14,-10],[-16,6],[16,6],[-10,18],[10,18],[-7,-18],[7,-18],
+  [-42,-16],[42,-16],[-42,16],[42,16],[-13,-46],[13,-46],[-13,46],[13,46],
+  [-55,-26],[55,-26],[-55,26],[55,26],[-27,-55],[27,-55],[-27,55],[27,55],
+  [0,-52],[0,52],[-52,0],[52,0],[-64,-36],[64,-36],[-64,36],[64,36],
+  [-22,-26],[22,-26],[-22,26],[22,26],[-34,-8],[34,-8],[-34,8],[34,8],
+  [-48,-48],[48,-48],[-48,48],[48,48],[-75,-16],[75,-16],[-75,16],[75,16],
+  [-18,-36],[18,-36],[-30,2],[30,2],[-58,-58],[58,-58],[-58,58],[58,58],
+  [-20,0],[20,0],[0,20],[0,-20],[-40,-30],[40,-30],[-40,30],[40,30],
+  [-70,-42],[70,-42],[-70,42],[70,42],[-32,-72],[32,-72],[-32,72],[32,72],
+];
+TREES2.forEach(([tx,tz])=>{
+  const nz=ZONES.some(z=>Math.abs(tx-z.x)<14&&Math.abs(tz-z.z)<14);
+  const road=Math.abs(tx)<4||Math.abs(tz)<4;
+  const nearLetters=Math.abs(tz-22)<8&&Math.abs(tx)<26;
+  if(!nz&&!road&&!nearLetters)makeTree(tx,tz,.6+Math.random()*.85);
+});
+
+const GRASSES2=[
+  [-9,-13],[9,-13],[-13,5],[13,5],[-5,15],[5,15],[-15,-5],[15,-5],
+  [-21,-21],[21,-21],[-21,21],[21,21],[0,-22],[0,22],[-23,9],[23,9],
+  [-19,-12],[19,-12],[-11,-24],[11,-24],[-11,24],[11,24],
+  [-31,-5],[31,-5],[-31,5],[31,5],[-8,9],[8,9],[-8,-9],[8,-9],
+  [-5,5],[5,5],[-5,-5],[5,-5],[16,0],[-16,0],[0,16],[0,-16],
+  [-26,0],[26,0],[-18,18],[18,18],[-18,-18],[18,-18],[14,14],[-14,14],[14,-14],[-14,-14],
+];
+GRASSES2.forEach(([gx,gz])=>{
+  const nz=ZONES.some(z=>Math.abs(gx-z.x)<12&&Math.abs(gz-z.z)<12);
+  const nl=Math.abs(gz-22)<6&&Math.abs(gx)<28;
+  if(!nz&&!nl)makeGrass(gx+(Math.random()-.5)*2,gz+(Math.random()-.5)*2,12+Math.floor(Math.random()*14));
+});
+
+[[-19,-18],[19,-18],[-19,18],[19,18],[-8,-26],[8,-26],[26,8],[-26,-8],[38,22],[-38,22],[0,32],[-32,0]].forEach(([rx,rz])=>{
+  const nz=ZONES.some(z=>Math.abs(rx-z.x)<13&&Math.abs(rz-z.z)<13);
+  if(!nz)makeRock(rx,rz,.7+Math.random()*.85);
+});
+
+makeFence(-68,-42,34,0);makeFence(-68,-42,28,Math.PI/2);
+makeFence(56,-42,34,0);makeFence(56,-42,28,-Math.PI/2);
+makeFence(-68,28,28,0);makeFence(56,22,28,0);
+
+// Extra lanterns
+[[-7,0],[7,0],[0,-8],[0,8],[-12,-12],[12,-12],[-12,12],[12,12],[0,0],[-18,0],[18,0],[0,-18],[0,18],[-6,16],[6,16]].forEach(([lx,lz])=>makeLantern(lx,lz));
+
+makeSign(-8,-11,'👤 About →',.45,0xff8c40);
+makeSign(8,-11,'💻 Projects',2.7,0x8855ee);
+makeSign(8,11,'🧠 Skills →',-.45,0xddaa00);
+makeSign(-8,11,'📬 Contact',-2.7,0x22aa77);
+makeSign(-2,-22,'🔭 Building',.1,0x9b6dff);
+
+[[-48,34],[-54,46],[-66,38]].forEach(([bx,bz])=>makeBench(bx,bz,(Math.random()-.5)*.5));
+
+// Entrance arch sign
+(()=>{
+  const g=new THREE.Group();
+  const sc2=document.createElement('canvas');sc2.width=1024;sc2.height=220;
+  const ctx=sc2.getContext('2d');
+  const grad=ctx.createLinearGradient(0,0,1024,0);
+  grad.addColorStop(0,'#ff9a40');grad.addColorStop(.35,'#ffcc44');grad.addColorStop(.65,'#ff6eb4');grad.addColorStop(1,'#9b6dff');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,1024,220);
+  ctx.fillStyle='rgba(0,0,0,.42)';ctx.fillRect(0,0,1024,220);
+  ctx.fillStyle='#fff';ctx.font='bold 94px Fredoka One,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText("🍂 CHANDU'S WORLD",512,110);
+  const tex=new THREE.CanvasTexture(sc2);
+  const board=new THREE.Mesh(new THREE.BoxGeometry(15,3.4,.22),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+  board.position.y=6.5;g.add(board);
+  [-6.5,6.5].forEach(p=>{const post=CY(.14,.17,7,6,0x5a3808);post.position.set(p,3.5,0);g.add(post);});
+  g.position.set(0,0,-14);scene.add(g);
+})();
+
+// ── CAR ────────────────────────────────────────────
+const car=new THREE.Group();
+const chassis=BX(2.45,.74,4.8,0xcc2222);chassis.position.y=.77;car.add(chassis);
+[-1.23,1.23].forEach(x=>{const sk=BX(.12,.17,4.6,0xaa1818);sk.position.set(x,.43,0);car.add(sk);});
+const cabin=BX(2.15,.86,2.85,0xaa1818);cabin.position.set(0,1.78,-.1);car.add(cabin);
+const hood=BX(2.42,.27,1.3,0xbb2020);hood.position.set(0,1.09,1.65);hood.rotation.x=.18;car.add(hood);
+const wsMat=new THREE.MeshLambertMaterial({color:0x1a1a3e,transparent:true,opacity:.88});
+const ws=new THREE.Mesh(new THREE.BoxGeometry(1.98,.64,.09),wsMat);ws.position.set(0,1.78,1.08);ws.rotation.x=-.22;car.add(ws);
+const rw=new THREE.Mesh(new THREE.BoxGeometry(1.98,.56,.09),wsMat);rw.position.set(0,1.78,-1.55);car.add(rw);
+[-1.07,1.07].forEach(x=>{const sw=new THREE.Mesh(new THREE.BoxGeometry(.09,.52,1.12),wsMat);sw.position.set(x,1.78,-.1);car.add(sw);});
+const rack=BX(2.05,.09,2.1,0x881818);rack.position.set(0,2.26,-.1);car.add(rack);
+for(let rx=-.65;rx<=.65;rx+=.65){const rb=BX(.05,.09,1.95,0x660000);rb.position.set(rx,2.33,-.1);car.add(rb);}
+const bb=BX(2.56,.44,.18,0x440000);bb.position.set(0,.55,2.5);car.add(bb);
+const bbv1=BX(.17,.78,.14,0x440000);bbv1.position.set(-.72,.86,2.5);car.add(bbv1);
+const bbv2=BX(.17,.78,.14,0x440000);bbv2.position.set(.72,.86,2.5);car.add(bbv2);
+const bbh=BX(1.55,.12,.11,0x440000);bbh.position.set(0,1.26,2.5);car.add(bbh);
+const hlM2=new THREE.MeshBasicMaterial({color:0xffee66});
+[-0.78,.78].forEach(x=>{
+  const hl=new THREE.Mesh(new THREE.BoxGeometry(.37,.23,.09),hlM2);hl.position.set(x,.75,2.45);car.add(hl);
+  const drl=new THREE.Mesh(new THREE.BoxGeometry(.28,.07,.06),hlM2);drl.position.set(x,.99,2.45);car.add(drl);
+  const hp=new THREE.PointLight(0xffee88,.68,9);hp.position.set(x,.75,2.6);car.add(hp);
+});
+const tlM=new THREE.MeshBasicMaterial({color:0xff1100});
+[-0.78,.78].forEach(x=>{const tl=new THREE.Mesh(new THREE.BoxGeometry(.37,.23,.09),tlM);tl.position.set(x,.75,-2.45);car.add(tl);});
+const wGeo2=new THREE.CylinderGeometry(.57,.57,.38,12);
+const wMat3=M(0x111111),wRim2=M(0xcccccc);
+const wArr=[];
+[[-1.32,.57,1.65],[1.32,.57,1.65],[-1.32,.57,-1.65],[1.32,.57,-1.65]].forEach(([wx,wy,wz])=>{
+  const wg=new THREE.Group();
+  const t=new THREE.Mesh(wGeo2,wMat3);t.rotation.z=Math.PI/2;wg.add(t);
+  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.42,8),wRim2);rim.rotation.z=Math.PI/2;wg.add(rim);
+  const ctr=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.45,6),M(0x888888));ctr.rotation.z=Math.PI/2;wg.add(ctr);
+  for(let n=0;n<5;n++){
+    const ang=n/5*Math.PI*2;const spk=BX(.33,.055,.055,0xaaaaaa);spk.rotation.z=ang;
+    spk.position.set(0,Math.sin(ang)*.2,Math.cos(ang)*.2);wg.add(spk);
+  }
+  wg.position.set(wx,wy,wz);car.add(wg);wArr.push(wg);
+});
+const ex=CY(.07,.09,.55,6,0x333333);ex.rotation.z=Math.PI/2;ex.position.set(-1.15,.3,-2.5);car.add(ex);
+car.position.set(0,0,8);scene.add(car);
+
+// ── CONTROLS ───────────────────────────────────────
+const keys={};
+window.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code.startsWith('Arrow'))e.preventDefault();});
+window.addEventListener('keyup',e=>{keys[e.code]=false;});
+['mbu','mbd','mbl','mbr2'].forEach(id=>{
+  const el=document.getElementById(id);
+  const code={mbu:'ArrowUp',mbd:'ArrowDown',mbl:'ArrowLeft',mbr2:'ArrowRight'}[id];
+  el.addEventListener('touchstart',e=>{e.preventDefault();keys[code]=true;},{passive:false});
+  el.addEventListener('touchend',e=>{e.preventDefault();keys[code]=false;},{passive:false});
+  el.addEventListener('mousedown',()=>keys[code]=true);
+  el.addEventListener('mouseup',()=>keys[code]=false);
+});
+
+let carSpeed=0,carAngle=0,velX=0,velZ=0;
+const MAX=.28,ACC=.01,FRIC=.88,TURN=.03,CAR_R=1.4;
+
+function resolveCol(){
+  for(let i=0;i<COLLIDERS.length;i++){
+    const c=COLLIDERS[i],dx=car.position.x-c.x,dz=car.position.z-c.z;
+    const dist=Math.sqrt(dx*dx+dz*dz),min=CAR_R+c.r;
+    if(dist<min&&dist>.001){
+      const nx=dx/dist,nz=dz/dist;
+      car.position.x+=nx*(min-dist);car.position.z+=nz*(min-dist);
+      const dot=velX*nx+velZ*nz;
+      if(dot<0){velX-=dot*nx;velZ-=dot*nz;carSpeed*=.86;}
+    }
+  }
+  const B=92;
+  if(car.position.x<-B){car.position.x=-B;velX=Math.max(0,velX);}
+  if(car.position.x>B){car.position.x=B;velX=Math.min(0,velX);}
+  if(car.position.z<-B){car.position.z=-B;velZ=Math.max(0,velZ);}
+  if(car.position.z>B){car.position.z=B;velZ=Math.min(0,velZ);}
+}
+
+// ── CAMERA ─────────────────────────────────────────
+const smCam=new THREE.Vector3(0,16,22);
+const camLook=new THREE.Vector3();
+function updateCam(dt){
+  const tx=car.position.x+Math.sin(carAngle)*18,ty=16,tz=car.position.z+Math.cos(carAngle)*18;
+  const f=1-Math.pow(.002,Math.max(dt,.001));
+  smCam.x+=(tx-smCam.x)*f*4.5;smCam.y+=(ty-smCam.y)*f*4.5;smCam.z+=(tz-smCam.z)*f*4.5;
+  camera.position.copy(smCam);camLook.set(car.position.x,car.position.y+1.6,car.position.z);
+  camera.lookAt(camLook);
+}
+
+// ── ZONES & PANEL ──────────────────────────────────
+let curZone=null;
+const panel=document.getElementById('panel'),piEl=document.getElementById('pi'),banner=document.getElementById('zbanner');
+function showPanel(id){piEl.innerHTML=PANELS[id]||'';panel.classList.add('open');}
+function hidePanel(){panel.classList.remove('open');}
+function setBanner(txt,col){
+  if(txt){banner.textContent=txt;banner.style.borderColor=col||'';banner.classList.add('show');}
+  else banner.classList.remove('show');
+}
+document.getElementById('pcls').addEventListener('click',hidePanel);
+function checkZones(){
+  let found=null;const R2=11*11;
+  ZONES.forEach(z=>{const dx=car.position.x-z.x,dz=car.position.z-z.z;if(dx*dx+dz*dz<R2)found=z;});
+  if(found!==curZone){
+    curZone=found;
+    if(found){showPanel(found.id);setBanner(found.label,'#'+found.col.toString(16).padStart(6,'0'));}
+    else{hidePanel();setBanner('','');}
+  }
+}
+
+// ── MINI-MAP ───────────────────────────────────────
+const mmC=document.getElementById('mmc').getContext('2d');
+const MM=148,MW2=100;
+const ZCOL={about:'#ff8c40',projects:'#8855ee',skills:'#ddaa00',contact:'#22aa77',building:'#9b6dff'};
+const ZNMS={about:'About',projects:'Projects',skills:'Skills',contact:'Contact',building:'Building'};
+function drawMM(){
+  mmC.clearRect(0,0,MM,MM);
+  mmC.strokeStyle='rgba(255,180,80,.12)';mmC.lineWidth=1;mmC.strokeRect(5,5,MM-10,MM-10);
+  function wM(wx,wz){return{x:(wx/MW2+1)*.5*(MM-14)+7,y:(wz/MW2+1)*.5*(MM-14)+7};}
+  ZONES.forEach(z=>{
+    const p=wM(z.x,z.z);
+    const gr=mmC.createRadialGradient(p.x,p.y,0,p.x,p.y,8);
+    gr.addColorStop(0,ZCOL[z.id]+'99');gr.addColorStop(1,ZCOL[z.id]+'00');
+    mmC.beginPath();mmC.arc(p.x,p.y,8,0,Math.PI*2);mmC.fillStyle=gr;mmC.fill();
+    mmC.beginPath();mmC.arc(p.x,p.y,4.5,0,Math.PI*2);mmC.fillStyle=ZCOL[z.id];mmC.fill();
+    mmC.fillStyle='rgba(255,220,160,.5)';mmC.font='bold 6.5px Nunito,sans-serif';mmC.textAlign='center';
+    mmC.fillText(ZNMS[z.id],p.x,p.y+10);
+  });
+  const cp=wM(car.position.x,car.position.z);
+  const dx=Math.sin(carAngle)*8,dz=Math.cos(carAngle)*8;
+  mmC.beginPath();mmC.moveTo(cp.x,cp.y);mmC.lineTo(cp.x+dx*.55,cp.y+dz*.55);
+  mmC.strokeStyle='rgba(255,255,255,.65)';mmC.lineWidth=1.5;mmC.stroke();
+  mmC.beginPath();mmC.arc(cp.x,cp.y,3.5,0,Math.PI*2);mmC.fillStyle='#fff';mmC.fill();
+}
+
+// ── START ──────────────────────────────────────────
+let gameActive=false;
+document.getElementById('pbtn').addEventListener('click',()=>{
+  const intro=document.getElementById('intro');
+  intro.style.opacity='0';
+  setTimeout(()=>{
+    intro.style.display='none';
+    document.querySelectorAll('.hel').forEach(el=>el.classList.add('on'));
+    gameActive=true;
+  },950);
+});
+
+// ── ANIMATION ──────────────────────────────────────
+const clock=new THREE.Clock();
+const svEl=document.getElementById('sv');
+
+function animate(){
+  requestAnimationFrame(animate);
+  const elapsed=clock.getElapsedTime();
+  const dt=clock.getDelta();
+
+  if(gameActive){
+    const fwd=keys['ArrowUp']||keys['KeyW'];
+    const bwd=keys['ArrowDown']||keys['KeyS'];
+    const lft=keys['ArrowLeft']||keys['KeyA'];
+    const rgt=keys['ArrowRight']||keys['KeyD'];
+    if(fwd)carSpeed=Math.min(carSpeed+ACC,MAX);
+    else if(bwd)carSpeed=Math.max(carSpeed-ACC*.75,-MAX*.5);
+    else carSpeed*=FRIC;
+    if(Math.abs(carSpeed)>.004){
+      if(lft)carAngle+=TURN*(carSpeed>0?1:-1);
+      if(rgt)carAngle-=TURN*(carSpeed>0?1:-1);
+    }
+    velX=Math.sin(carAngle)*carSpeed;velZ=Math.cos(carAngle)*carSpeed;
+    car.position.x+=velX;car.position.z+=velZ;
+    resolveCol();
+    const spd=Math.sqrt(velX*velX+velZ*velZ);
+    carSpeed=carSpeed>=0?spd:-spd;
+    car.rotation.y=carAngle;
+    car.position.y=spd>.02?Math.sin(elapsed*18)*.042:0;
+    wArr.forEach(w=>w.rotation.x+=carSpeed*3.4);
+    svEl.textContent=Math.abs(Math.round(spd*270));
+    checkZones();drawMM();
+  }
+
+  updateCam(Math.max(dt,.001));
+
+  // Lantern flicker
+  lanternLts.forEach(l=>{l.light.intensity=l.base+Math.sin(elapsed*4.8+l.phase)*.17+Math.sin(elapsed*13+l.phase*2)*.08;});
+  // Zone pulse
+  zLights.forEach(l=>{l.light.intensity=l.base+Math.sin(elapsed*1.8+l.phase)*.4;});
+  // Zone ring spin
+  zRings.forEach(r=>{r.mesh.rotation.z=elapsed*.55+r.phase;r.mesh.material.transparent=true;r.mesh.material.opacity=.5+Math.sin(elapsed*2+r.phase)*.38;});
+  // Sign bob
+  zSigns.forEach(s=>{s.position.y=s.userData.baseY+Math.sin(elapsed*.95+s.userData.phase)*.18;});
+  // Crystal pulse
+  crystalLights.forEach(cl=>{cl.light.intensity=cl.base+Math.sin(elapsed*3.2+cl.phase)*.5+Math.sin(elapsed*7.1+cl.phase*1.5)*.2;});
+  // Water shimmer
+  waterMesh.rotation.z=Math.sin(elapsed*.28)*.004;waterMesh.material.opacity=.78+Math.sin(elapsed*1.4)*.07;
+
+  renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+</script>
+</body>
+</html>
