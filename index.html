@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Chandrajit K. — AI Systems Builder</title>
+<title>Chandrajit Kamalakkannan — AI Developer · Systems Engineer · CK Labs</title>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<!-- Fallback since Geist may not load via Google Fonts — we'll use system stack -->
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -30,8 +29,8 @@ html{scroll-behavior:smooth;}
   --gold-bg:  #fdf8ed;
   --gold-b:   #e8d5a3;
 
-  --font: -apple-system,'SF Pro Display','Segoe UI','Helvetica Neue',Arial,sans-serif;
-  --mono: 'SF Mono','Fira Code','Cascadia Code',monospace;
+  --font: 'Geist',-apple-system,'SF Pro Display','Segoe UI','Helvetica Neue',Arial,sans-serif;
+  --mono: 'Geist Mono','SF Mono','Fira Code','Cascadia Code',monospace;
 }
 
 body{
@@ -40,9 +39,16 @@ body{
   font-family:var(--font);
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
-  cursor:none;
 }
-body.world-open{overflow:hidden;}
+body.world-open{overflow:hidden;cursor:auto;}
+body.world-open #cur,body.world-open #cur-ring{display:none;}
+@media(hover:hover) and (pointer:fine){
+  body{cursor:none;}
+  .nav-cta,.btn-primary,.btn-world{cursor:none;}
+}
+@media(hover:none),(pointer:coarse){
+  #cur,#cur-ring{display:none;}
+}
 
 /* ── CURSOR ── */
 #cur{
@@ -104,7 +110,7 @@ nav{
 .nav-cta{
   font-size:.8rem;font-weight:600;color:var(--white);
   background:var(--ink);padding:8px 16px;border-radius:6px;
-  text-decoration:none;border:none;cursor:none;
+  text-decoration:none;border:none;cursor:pointer;
   transition:background .15s,transform .15s;
   display:flex;align-items:center;gap:6px;
 }
@@ -208,7 +214,7 @@ nav{
   background:var(--ink);color:var(--white);
   font-size:.88rem;font-weight:600;
   padding:14px 24px;border-radius:8px;
-  border:none;cursor:none;text-decoration:none;
+  border:none;cursor:pointer;text-decoration:none;
   transition:background .15s,transform .15s,box-shadow .15s;
   width:fit-content;position:relative;overflow:hidden;
 }
@@ -288,54 +294,169 @@ nav{
 .stat-num sup{font-size:.7rem;color:var(--gold2);font-weight:600;vertical-align:super;}
 .stat-lbl{font-family:var(--mono);font-size:.58rem;color:var(--ink4);letter-spacing:1.2px;text-transform:uppercase;margin-top:4px;}
 
-/* ── FEATURE ROW (below hero) ── */
-.feature-row{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
+/* ── FEATURE / RESEARCH DIRECTIONS ── */
+.directions-wrap{padding:56px 0;border-bottom:1px solid var(--border);}
+.directions-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;
   background:var(--border);gap:1px;
 }
-.feat{
-  background:var(--white);
-  padding:28px 24px;
+.dir-card{
+  background:var(--white);padding:26px 24px;
   transition:background .15s;
 }
-.feat:hover{background:var(--off);}
-.feat-icon{font-size:1.1rem;margin-bottom:10px;}
-.feat-name{font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:4px;letter-spacing:-.2px;}
-.feat-desc{font-size:.75rem;color:var(--ink4);line-height:1.65;}
+.dir-card:hover{background:var(--off);}
+.dir-num{font-family:var(--mono);font-size:.6rem;color:var(--gold);letter-spacing:1.2px;margin-bottom:10px;}
+.dir-name{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-.2px;}
+.dir-desc{font-size:.77rem;color:var(--ink3);line-height:1.68;}
 
 /* ── SECTION WRAPPER ── */
 .section{padding:72px 0;border-bottom:1px solid var(--border);}
 
 /* Section header */
-.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px;flex-wrap:wrap;}
 .sec-label{font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
 .sec-title{font-size:1.5rem;font-weight:700;color:var(--ink);letter-spacing:-.5px;}
 .sec-count{font-family:var(--mono);font-size:.68rem;color:var(--ink4);letter-spacing:.5px;}
 
-/* ── VENTURES ── */
-.ventures-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
+/* ── CK LABS & STUDIO ── */
+.pillars-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
   gap:1px;background:var(--border);
   border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  margin-bottom:24px;
 }
 .vc{
-  background:var(--white);padding:28px 22px;
+  background:var(--white);padding:28px 24px;
   transition:background .15s;
   display:flex;flex-direction:column;
 }
 .vc:hover{background:var(--off);}
-.vc-num{font-family:var(--mono);font-size:.58rem;color:var(--ink5);letter-spacing:1px;margin-bottom:16px;}
-.vc-icon{font-size:1.4rem;margin-bottom:12px;}
-.vc-name{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:-.3px;}
+.vc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.vc-num{font-family:var(--mono);font-size:.58rem;color:var(--ink4);letter-spacing:1px;}
+.vc-icon{font-size:1.4rem;margin-bottom:10px;}
+.vc-name{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:-.3px;}
 .vc-role{font-size:.72rem;color:var(--gold);font-weight:500;margin-bottom:10px;}
-.vc-desc{font-size:.77rem;color:var(--ink3);line-height:1.72;flex:1;}
+.vc-desc{font-size:.79rem;color:var(--ink3);line-height:1.72;flex:1;}
 .vc-tag{
   margin-top:16px;align-self:flex-start;
   font-family:var(--mono);font-size:.6rem;
   border:1px solid var(--border2);border-radius:4px;
   padding:3px 9px;color:var(--ink4);background:var(--surface);
+}
+
+.studio-wrap{
+  background:var(--off);border:1px solid var(--border);border-radius:12px;padding:24px;
+}
+.studio-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:18px;flex-wrap:wrap;
+}
+.studio-title{font-size:1rem;font-weight:700;color:var(--ink);letter-spacing:-.3px;}
+.studio-sub{font-family:var(--mono);font-size:.66rem;color:var(--gold);}
+.studio-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:12px;
+}
+.studio-card{
+  background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px;
+  transition:border-color .15s,background .15s;
+}
+.studio-card:hover{border-color:var(--border2);background:var(--white);}
+.studio-dom{font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.studio-mods{display:flex;flex-wrap:wrap;gap:6px;}
+.studio-mod{
+  font-size:.73rem;font-weight:500;color:var(--ink2);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:5px;padding:4px 9px;
+}
+
+/* ── PROJECTS ── */
+.proj-controls{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:24px;flex-wrap:wrap;
+}
+.filter-groups{display:flex;flex-direction:column;gap:8px;}
+.filter-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.filter-lbl{font-family:var(--mono);font-size:.6rem;color:var(--ink4);text-transform:uppercase;letter-spacing:1px;margin-right:4px;}
+.filter-btn{
+  font-family:var(--font);font-size:.74rem;font-weight:500;
+  color:var(--ink3);background:var(--white);
+  border:1px solid var(--border);border-radius:6px;
+  padding:5px 11px;cursor:pointer;transition:all .15s;
+}
+.filter-btn:hover{border-color:var(--border2);color:var(--ink);background:var(--off);}
+.filter-btn.active{background:var(--ink);color:var(--white);border-color:var(--ink);}
+.filter-btn.status-btn.active{background:var(--gold-bg);color:var(--gold);border-color:var(--gold-b);font-weight:600;}
+.proj-showing{font-family:var(--mono);font-size:.68rem;color:var(--ink4);}
+
+.projects-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.proj-card{
+  background:var(--white);border:1px solid var(--border);border-radius:12px;
+  padding:22px;display:flex;flex-direction:column;gap:12px;
+  transition:border-color .15s,background .15s,transform .15s;
+}
+.proj-card:hover{border-color:var(--border2);background:var(--off);transform:translateY(-2px);}
+.proj-card.is-hidden{display:none;}
+.proj-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.proj-cat{font-family:var(--mono);font-size:.62rem;color:var(--ink4);letter-spacing:.8px;text-transform:uppercase;}
+.status-pill{
+  font-family:var(--mono);font-size:.6rem;font-weight:500;
+  padding:3px 9px;border-radius:50px;border:1px solid;white-space:nowrap;
+}
+.st-built{background:#ecfdf5;color:#047857;border-color:#a7f3d0;}
+.st-dev{background:var(--gold-bg);color:var(--gold);border-color:var(--gold-b);}
+.st-research{background:var(--surface);color:var(--ink3);border-color:var(--border2);}
+.proj-name{font-size:1rem;font-weight:700;color:var(--ink);letter-spacing:-.3px;}
+.proj-desc{font-size:.79rem;color:var(--ink3);line-height:1.7;flex:1;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.proj-tag{
+  font-family:var(--mono);font-size:.62rem;color:var(--ink3);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:4px;padding:3px 8px;
+}
+.proj-ft{
+  padding-top:10px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.proj-link{
+  font-family:var(--mono);font-size:.68rem;font-weight:500;
+  color:var(--gold);text-decoration:none;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:color .15s;
+}
+.proj-link:hover{color:var(--ink);}
+.proj-meta{font-family:var(--mono);font-size:.64rem;color:var(--ink4);}
+.proj-more{
+  margin-top:22px;display:flex;justify-content:flex-end;
+}
+.proj-more a{
+  font-size:.8rem;font-weight:600;color:var(--ink);text-decoration:none;
+  border:1px solid var(--border);background:var(--off);border-radius:8px;
+  padding:10px 16px;transition:all .15s;
+}
+.proj-more a:hover{border-color:var(--border2);background:var(--surface);}
+
+/* ── SKILLS ── */
+.skills-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;
+}
+.skill-card{
+  background:var(--white);padding:22px 20px;
+  transition:background .15s;
+}
+.skill-card:hover{background:var(--off);}
+.skill-dom{font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;}
+.skill-list{display:flex;flex-wrap:wrap;gap:6px;}
+.skill-item{
+  font-size:.75rem;font-weight:500;color:var(--ink2);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:5px;padding:4px 10px;
 }
 
 /* ── BUILDING ── */
@@ -402,7 +523,7 @@ nav{
   background:var(--white);color:var(--ink);
   font-size:.88rem;font-weight:700;
   padding:14px 24px;border-radius:8px;
-  border:none;cursor:none;text-decoration:none;
+  border:none;cursor:pointer;text-decoration:none;
   transition:background .15s,transform .15s;
   position:relative;overflow:hidden;
   width:fit-content;
@@ -516,12 +637,18 @@ footer{
   .page{padding:0 20px;}
   footer{padding:20px;}
   .nav-center,.nav-ghost{display:none;}
-  .ventures-grid{grid-template-columns:1fr 1fr;}
+  .directions-grid{grid-template-columns:1fr 1fr;}
+  .pillars-grid{grid-template-columns:1fr;}
+  .projects-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr 1fr;}
   .building-layout{grid-template-columns:1fr;}
   .world-inner{grid-template-columns:1fr;padding:40px 28px;}
   .wi-visual{display:none;}
   .contact-layout{flex-direction:column;align-items:flex-start;gap:24px;}
-  .feature-row{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:580px){
+  .directions-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:1fr;}
 }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet"/>
@@ -535,15 +662,17 @@ footer{
 <nav>
   <div class="nav-left">
     <div class="nav-logo-mark">CK</div>
-    <span class="nav-logo-text">Chandrajit<span class="nav-logo-sub"> / AI Systems</span></span>
+    <span class="nav-logo-text">Chandrajit<span class="nav-logo-sub"> / CK Labs</span></span>
   </div>
   <div class="nav-center">
-    <a href="#ventures-sec" class="nav-link">Ventures</a>
+    <a href="#cklabs-sec" class="nav-link">CK Labs</a>
+    <a href="#projects-sec" class="nav-link">Projects</a>
+    <a href="#skills-sec" class="nav-link">Skills</a>
     <a href="#building-sec" class="nav-link">Building</a>
     <a href="#contact" class="nav-link">Contact</a>
   </div>
   <div class="nav-right">
-    <a href="#contact" class="nav-ghost">Get in touch</a>
+    <a href="https://github.com/chanduff444-dot?tab=repositories" target="_blank" rel="noopener noreferrer" class="nav-ghost">GitHub</a>
     <button class="nav-cta" onclick="openWorld()">
       <span>Explore World</span>
       <span>🚗</span>
@@ -553,10 +682,11 @@ footer{
 
 <div class="page">
 
+<section id="hero">
 <!-- HERO ANNOUNCE -->
 <div class="hero-announce">
-  <div class="announce-pill"><div class="announce-dot"></div>Open to collaborations</div>
-  <span class="announce-text"><strong>2nd Year CSE AIML</strong> · Vel Tech University · Chennai, India</span>
+  <div class="announce-pill"><div class="announce-dot"></div>Founder · CK Labs</div>
+  <span class="announce-text"><strong>B.Tech CSE (AIML)</strong> · Applied AI, Offline Intelligence &amp; Systems Research · Chennai, India</span>
   <span class="announce-arrow">→</span>
 </div>
 
@@ -569,22 +699,23 @@ footer{
       <div class="identity-avatar">🧑‍💻</div>
       <div>
         <div class="identity-name">Chandrajit Kamalakkannan</div>
-        <div class="identity-role">AI Systems Builder · CSE AIML</div>
+        <div class="identity-role">AI Developer · Systems Engineer · Independent Researcher · Founder of CK Labs</div>
       </div>
     </div>
 
-    <h1 class="hero-headline">Build AI that<br/>works <span class="g">anywhere.</span></h1>
+    <h1 class="hero-headline">Privacy-first AI<br/>that runs <span class="g">locally.</span></h1>
 
     <p class="hero-sub">
-      Specializing in <strong>offline multi-LLM systems</strong>, automation platforms, and IoT-integrated AI. Running 3 ventures + co-founding a startup.
+      Founder of <strong>CK Labs (Chandu AI Lab Works)</strong> — building offline-first AI ecosystems, multi-agent systems, edge intelligence, and systems research that operate on laptops and constrained hardware without cloud dependencies.
     </p>
 
     <div class="chips">
-      <span class="chip">Multi-LLM</span>
       <span class="chip">Offline AI</span>
-      <span class="chip">RAG</span>
-      <span class="chip">IoT + AI</span>
-      <span class="chip">Automation</span>
+      <span class="chip">Local LLMs</span>
+      <span class="chip">Multi-Agent</span>
+      <span class="chip">Hybrid RAG</span>
+      <span class="chip">Systems Eng</span>
+      <span class="chip">Edge / TinyML</span>
       <span class="chip">Full-Stack</span>
     </div>
 
@@ -593,8 +724,8 @@ footer{
         <span>Explore Chandu's World</span>
         <span class="btn-icon">🚗</span>
       </button>
-      <a href="#ventures-sec" class="btn-secondary">
-        View my work
+      <a href="#projects-sec" class="btn-secondary">
+        Explore CK Labs &amp; Projects
         <span class="btn-secondary-arr">→</span>
       </a>
     </div>
@@ -605,9 +736,9 @@ footer{
 
     <div class="about-card">
       <div class="card-label">About me</div>
-      <div class="about-quote">"Building intelligent systems that work where others stop."</div>
+      <div class="about-quote">"To build practical, privacy-first, autonomous, and resilient AI systems that combine software engineering, machine learning, and systems research."</div>
       <div class="about-bio">
-        I'm <strong>Chandu</strong> — a 2nd-year <strong>CSE AIML student</strong> at Vel Tech. I build systems that run <strong>offline, without cloud dependencies</strong>. Running 3 AI ventures simultaneously while doing research-level work in health AI, agriculture, and underwater AI.
+        I am <strong>Chandrajit Kamalakkannan</strong>, a B.Tech <strong>CSE (AIML)</strong> student and founder of <strong>CK Labs</strong> — an independent applied AI, offline intelligence, and systems research studio. I focus on local LLM inference, RAG architectures, multi-agent workflows, computer vision, cybersecurity, and edge AI.
       </div>
     </div>
 
@@ -615,78 +746,360 @@ footer{
       <div class="edu-icon">🎓</div>
       <div>
         <div class="edu-name">Vel Tech University</div>
-        <div class="edu-detail">B.Tech · CSE (AIML) · Chennai · 2nd Year, 2nd Sem</div>
+        <div class="edu-detail">B.Tech · Computer Science Engineering (AIML) · Chennai, India</div>
         <div class="edu-badge">⭐ 9.4 CGPA</div>
       </div>
     </div>
 
     <div class="stats-row">
       <div class="stat">
-        <div class="stat-num">10<sup>+</sup></div>
-        <div class="stat-lbl">Projects</div>
+        <div class="stat-num">18</div>
+        <div class="stat-lbl">Studio Modules</div>
       </div>
       <div class="stat">
-        <div class="stat-num">3</div>
-        <div class="stat-lbl">Ventures</div>
+        <div class="stat-num">14</div>
+        <div class="stat-lbl">Core Projects</div>
       </div>
       <div class="stat">
-        <div class="stat-num">9.4</div>
-        <div class="stat-lbl">CGPA</div>
+        <div class="stat-num">19</div>
+        <div class="stat-lbl">GitHub Repos</div>
       </div>
     </div>
 
   </div>
 </div><!-- /hero-main -->
+</section><!-- /#hero -->
 
-<!-- FEATURE ROW -->
-<div class="feature-row">
-  <div class="feat fade"><div class="feat-icon">🧠</div><div class="feat-name">Multi-LLM Routing</div><div class="feat-desc">Cost-aware AI model selection with reinforcement learning orchestration.</div></div>
-  <div class="feat fade" data-d="1"><div class="feat-icon">📡</div><div class="feat-name">Offline AI Systems</div><div class="feat-desc">Fully local AI that runs without internet or cloud dependencies.</div></div>
-  <div class="feat fade" data-d="2"><div class="feat-icon">⚙️</div><div class="feat-name">Automation Platforms</div><div class="feat-desc">n8n-style workflow orchestration and intelligent API integration.</div></div>
-  <div class="feat fade" data-d="3"><div class="feat-icon">🌱</div><div class="feat-name">Research & IoT</div><div class="feat-desc">Drone AI, health systems, underwater AI — applied intelligent research.</div></div>
-</div>
-
-<!-- VENTURES -->
-<div class="section" id="ventures-sec">
+<!-- SIX RESEARCH DIRECTIONS -->
+<div class="directions-wrap">
   <div class="sec-hd fade">
     <div>
-      <div class="sec-label">Ventures</div>
-      <div class="sec-title">What I'm running</div>
+      <div class="sec-label">Research Identity</div>
+      <div class="sec-title">Six Research Directions</div>
     </div>
-    <div class="sec-count">04 active</div>
+    <div class="sec-count">01 — 06 · CK Labs</div>
   </div>
-  <div class="ventures-grid fade" data-d="1">
+  <div class="directions-grid fade" data-d="1">
+    <div class="dir-card">
+      <div class="dir-num">01 · OFFLINE INTELLIGENCE</div>
+      <div class="dir-name">Offline Intelligence</div>
+      <div class="dir-desc">Local LLMs, hybrid RAG, AI OS, and portable intelligence running without internet.</div>
+    </div>
+    <div class="dir-card">
+      <div class="dir-num">02 · AGENTIC SYSTEMS</div>
+      <div class="dir-name">Agentic AI Systems</div>
+      <div class="dir-desc">Multi-agent orchestration, autonomous workflows, and developer AI tooling.</div>
+    </div>
+    <div class="dir-card">
+      <div class="dir-num">03 · SECURITY &amp; TRUST</div>
+      <div class="dir-name">Responsible AI &amp; Security</div>
+      <div class="dir-desc">Behavioral security, privacy-first design, resilience, and trustworthy AI systems.</div>
+    </div>
+    <div class="dir-card">
+      <div class="dir-num">04 · CLINICAL AI</div>
+      <div class="dir-name">Healthcare Intelligence</div>
+      <div class="dir-desc">Predictive healthcare, clinical AI screening, and agentic patient management.</div>
+    </div>
+    <div class="dir-card">
+      <div class="dir-num">05 · EMBEDDED ML</div>
+      <div class="dir-name">Edge &amp; Embedded AI</div>
+      <div class="dir-desc">TinyML, INT8 model quantization, and ARM deployment on constrained hardware.</div>
+    </div>
+    <div class="dir-card">
+      <div class="dir-num">06 · COMPUTATIONAL LABS</div>
+      <div class="dir-name">Simulation &amp; Creative Computing</div>
+      <div class="dir-desc">Computer science laboratories, game development, and AI-assisted media tools.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CK LABS & CK LABS STUDIO -->
+<div class="section" id="cklabs-sec">
+  <div class="sec-hd fade">
+    <div>
+      <div class="sec-label">CK Labs · Chandu AI Lab Works</div>
+      <div class="sec-title">Independent AI Research Studio</div>
+    </div>
+    <div class="sec-count">2 Pillars · 18 Integrated Modules</div>
+  </div>
+
+  <div class="pillars-grid fade" data-d="1">
     <div class="vc">
-      <div class="vc-num">01</div>
-      <div class="vc-icon">🧠</div>
-      <div class="vc-name">AI Studio OS</div>
-      <div class="vc-role">Founder</div>
-      <div class="vc-desc">Fully offline AI OS with multi-LLM routing. Describe it — it builds and runs it. No cloud, no internet required.</div>
-      <div class="vc-tag">Offline AI</div>
+      <div class="vc-top"><span class="vc-num">PILLAR 01</span><span class="status-pill st-built">Active Brand</span></div>
+      <div class="vc-icon">🌐</div>
+      <div class="vc-name">CK Labs Website</div>
+      <div class="vc-role">Public Brand · Research &amp; Portfolio</div>
+      <div class="vc-desc">Public-facing identity, research directions, and documented portfolio showcasing offline-first AI ecosystems, multi-agent systems, healthcare intelligence, and edge research.</div>
+      <div class="vc-tag">Public Portfolio</div>
     </div>
     <div class="vc">
-      <div class="vc-num">02</div>
-      <div class="vc-icon">⚙️</div>
-      <div class="vc-name">Chandu Studio</div>
-      <div class="vc-role">Founder</div>
-      <div class="vc-desc">n8n-style workflow automation platform. API orchestration and backend automation connecting all systems.</div>
-      <div class="vc-tag">Automation</div>
-    </div>
-    <div class="vc">
-      <div class="vc-num">03</div>
+      <div class="vc-top"><span class="vc-num">PILLAR 02</span><span class="status-pill st-dev">In Development</span></div>
       <div class="vc-icon">🧪</div>
-      <div class="vc-name">Chandu AI Lab</div>
-      <div class="vc-role">Founder</div>
-      <div class="vc-desc">Research layer with hybrid AI brain, experiment tracking, model evaluation and intelligence analysis systems.</div>
-      <div class="vc-tag">Research</div>
+      <div class="vc-name">CK Labs Studio</div>
+      <div class="vc-role">Offline-First AI Workspace</div>
+      <div class="vc-desc">Functional, offline-first AI workspace uniting 18 integrated research and development modules across five domains — from core intelligence and OLAP operations to CS simulation and system tools.</div>
+      <div class="vc-tag">18 Integrated Modules</div>
     </div>
-    <div class="vc">
-      <div class="vc-num">04</div>
-      <div class="vc-icon">💼</div>
-      <div class="vc-name">NexHire</div>
-      <div class="vc-role">Co-Founder</div>
-      <div class="vc-desc">AI-powered hiring platform replacing traditional screening with intelligent automated interview AI.</div>
-      <div class="vc-tag">Startup</div>
+  </div>
+
+  <div class="studio-wrap fade" data-d="2">
+    <div class="studio-hd">
+      <div class="studio-title">CK Labs Studio — 18 Integrated Modules across 5 Domains</div>
+      <div class="studio-sub">OFFLINE-FIRST WORKSPACE ARCHITECTURE</div>
+    </div>
+    <div class="studio-grid">
+      <div class="studio-card">
+        <div class="studio-dom">01. Core Intelligence (4)</div>
+        <div class="studio-mods">
+          <span class="studio-mod">Brain</span>
+          <span class="studio-mod">Builder</span>
+          <span class="studio-mod">Knowledge</span>
+          <span class="studio-mod">Neocortex</span>
+        </div>
+      </div>
+      <div class="studio-card">
+        <div class="studio-dom">02. Data &amp; Parallel Operations (4)</div>
+        <div class="studio-mods">
+          <span class="studio-mod">AI Operations Hub</span>
+          <span class="studio-mod">OLAP Warehouse</span>
+          <span class="studio-mod">Dashboard</span>
+          <span class="studio-mod">Experiments</span>
+        </div>
+      </div>
+      <div class="studio-card">
+        <div class="studio-dom">03. CS, Theory &amp; Simulation (5)</div>
+        <div class="studio-mods">
+          <span class="studio-mod">Turing Machine Lab</span>
+          <span class="studio-mod">Automata Workbench</span>
+          <span class="studio-mod">Game Lab</span>
+          <span class="studio-mod">Neural Network Visualiser</span>
+          <span class="studio-mod">Physics</span>
+        </div>
+      </div>
+      <div class="studio-card">
+        <div class="studio-dom">04. Creative Media (1)</div>
+        <div class="studio-mods">
+          <span class="studio-mod">Video Studio</span>
+        </div>
+      </div>
+      <div class="studio-card">
+        <div class="studio-dom">05. System &amp; DevTools (4)</div>
+        <div class="studio-mods">
+          <span class="studio-mod">GitHub</span>
+          <span class="studio-mod">AI File Assistant</span>
+          <span class="studio-mod">Tool System</span>
+          <span class="studio-mod">System Dashboard / Setup</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects-sec">
+  <div class="sec-hd fade">
+    <div>
+      <div class="sec-label">Project Portfolio</div>
+      <div class="sec-title">CK Labs &amp; Independent Work</div>
+    </div>
+    <div class="sec-count">14 Projects · 3 Status Tiers</div>
+  </div>
+
+  <div class="proj-controls fade" data-d="1">
+    <div class="filter-groups">
+      <div class="filter-row" id="cat-filters">
+        <span class="filter-lbl">Domain</span>
+        <button class="filter-btn active" data-cat="all">All (14)</button>
+        <button class="filter-btn" data-cat="Flagship AI">Flagship AI</button>
+        <button class="filter-btn" data-cat="Healthcare AI">Healthcare AI</button>
+        <button class="filter-btn" data-cat="Business & Automation">Business &amp; Automation</button>
+        <button class="filter-btn" data-cat="Creative & Edge">Creative &amp; Edge</button>
+      </div>
+      <div class="filter-row" id="status-filters">
+        <span class="filter-lbl">Status</span>
+        <button class="filter-btn status-btn active" data-status="all">All Status</button>
+        <button class="filter-btn status-btn" data-status="Built">Built</button>
+        <button class="filter-btn status-btn" data-status="In Development">In Development</button>
+        <button class="filter-btn status-btn" data-status="Research / Planned">Research / Planned</button>
+      </div>
+    </div>
+    <div class="proj-showing" id="proj-showing">Showing 14 of 14 projects</div>
+  </div>
+
+  <div class="projects-grid fade" data-d="1" id="projects-grid">
+
+    <div class="proj-card" data-cat="Flagship AI" data-status="In Development">
+      <div class="proj-top"><span class="proj-cat">Flagship AI</span><span class="status-pill st-dev">In Development</span></div>
+      <div class="proj-name">CK Labs Nomad</div>
+      <div class="proj-desc">Portable, 100% offline AI and field intelligence system using local LLM inference via Ollama and llama.cpp, quantized GGUF models, and hybrid RAG (vector search + BM25) for air-gapped environments.</div>
+      <div class="proj-tags"><span class="proj-tag">Offline AI</span><span class="proj-tag">Ollama</span><span class="proj-tag">llama.cpp</span><span class="proj-tag">GGUF</span><span class="proj-tag">Hybrid RAG</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/CK_labs-nomad" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Flagship Direction</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Flagship AI" data-status="In Development">
+      <div class="proj-top"><span class="proj-cat">Flagship AI</span><span class="status-pill st-dev">In Development</span></div>
+      <div class="proj-name">Chandu AI Lab / AI OS</div>
+      <div class="proj-desc">Offline AI assistant and multi-model intelligence ecosystem combining multiple LLMs, model routing, RAG and memory management, AI orchestration, tool execution, and code assistance.</div>
+      <div class="proj-tags"><span class="proj-tag">AI OS</span><span class="proj-tag">Multi-LLM</span><span class="proj-tag">RAG</span><span class="proj-tag">Orchestration</span><span class="proj-tag">Python</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/CHANDU_AI_LAB" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Core Ecosystem</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Flagship AI" data-status="Built">
+      <div class="proj-top"><span class="proj-cat">Flagship AI</span><span class="status-pill st-built">Built</span></div>
+      <div class="proj-name">Chandu Studio</div>
+      <div class="proj-desc">Agentic AI workflow builder inspired by n8n for designing and executing AI-powered workflows and multi-agent systems.</div>
+      <div class="proj-tags"><span class="proj-tag">Agentic AI</span><span class="proj-tag">Workflows</span><span class="proj-tag">Multi-Agent</span><span class="proj-tag">Python</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/chandu-studio" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Workflow Builder</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Flagship AI" data-status="Built">
+      <div class="proj-top"><span class="proj-cat">Flagship AI</span><span class="status-pill st-built">Built</span></div>
+      <div class="proj-name">Sentinel Behavioral Security</div>
+      <div class="proj-desc">Self-hosted, real-time AI platform for behavioral cyber threat detection, anomaly detection, and compromise assessment.</div>
+      <div class="proj-tags"><span class="proj-tag">Cybersecurity</span><span class="proj-tag">Anomaly Detection</span><span class="proj-tag">Self-Hosted</span><span class="proj-tag">Python</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/sentinel-behavioral-security" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Behavioral Security</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Flagship AI" data-status="Built">
+      <div class="proj-top"><span class="proj-cat">Flagship AI</span><span class="status-pill st-built">Built</span></div>
+      <div class="proj-name">AI Query Routing</div>
+      <div class="proj-desc">Intelligent routing system that dynamically selects appropriate AI models based on query type, complexity, and task requirements.</div>
+      <div class="proj-tags"><span class="proj-tag">Model Routing</span><span class="proj-tag">LLM Optimization</span><span class="proj-tag">Python</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/ai-query-routing" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Query Router</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Healthcare AI" data-status="Built">
+      <div class="proj-top"><span class="proj-cat">Healthcare AI</span><span class="status-pill st-built">Built</span></div>
+      <div class="proj-name">ICU Deterioration Prediction</div>
+      <div class="proj-desc">Machine learning system designed to predict patient deterioration in intensive care and support early clinical intervention.</div>
+      <div class="proj-tags"><span class="proj-tag">Clinical ML</span><span class="proj-tag">Predictive Analytics</span><span class="proj-tag">Jupyter</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/ICU_deterioration_prediction" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Clinical AI</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Healthcare AI" data-status="Built">
+      <div class="proj-top"><span class="proj-cat">Healthcare AI</span><span class="status-pill st-built">Built</span></div>
+      <div class="proj-name">Eye Screen</div>
+      <div class="proj-desc">AI-based eye screening and computer vision system for identifying potential eye-related abnormalities.</div>
+      <div class="proj-tags"><span class="proj-tag">Computer Vision</span><span class="proj-tag">Medical AI</span><span class="proj-tag">Python</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/EYE_SCREEN" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Vision Screening</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Healthcare AI" data-status="In Development">
+      <div class="proj-top"><span class="proj-cat">Healthcare AI</span><span class="status-pill st-dev">In Development</span></div>
+      <div class="proj-name">Agentic Hospital AI / PRM</div>
+      <div class="proj-desc">Patient Registration and Appointment Management platform with FastAPI backend, PostgreSQL database, React frontend, agentic workflows, compliance, consent, and audit logging.</div>
+      <div class="proj-tags"><span class="proj-tag">FastAPI</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">React</span><span class="proj-tag">Agentic Workflows</span></div>
+      <div class="proj-ft"><span class="proj-meta">CK Labs Initiative</span><span class="proj-meta">Healthcare Ops</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Healthcare AI" data-status="In Development">
+      <div class="proj-top"><span class="proj-cat">Healthcare AI</span><span class="status-pill st-dev">In Development</span></div>
+      <div class="proj-name">Ayushmantra Prime</div>
+      <div class="proj-desc">Healthcare and herbal wellness AI initiative within the CK Labs portfolio combining herbal knowledge and interactive wellness assistance.</div>
+      <div class="proj-tags"><span class="proj-tag">Wellness AI</span><span class="proj-tag">Healthcare</span><span class="proj-tag">Full-Stack</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/AYUSHMANTRA-PRIME" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Wellness AI</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Business & Automation" data-status="In Development">
+      <div class="proj-top"><span class="proj-cat">Business &amp; Automation</span><span class="status-pill st-dev">In Development</span></div>
+      <div class="proj-name">AI CRM Platform</div>
+      <div class="proj-desc">AI-powered customer relationship management platform with lead scoring, sales pipeline management, next-best-action recommendations, automated follow-ups, and AI-generated sales responses.</div>
+      <div class="proj-tags"><span class="proj-tag">CRM</span><span class="proj-tag">Lead Scoring</span><span class="proj-tag">Sales AI</span><span class="proj-tag">Automation</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/AI_CRM_PLATFORM" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Business AI</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Business & Automation" data-status="Research / Planned">
+      <div class="proj-top"><span class="proj-cat">Business &amp; Automation</span><span class="status-pill st-research">Research / Planned</span></div>
+      <div class="proj-name">Crezam AI Sales Automation</div>
+      <div class="proj-desc">Documented CRM automation initiative built around Odoo 19 Community and n8n covering lead capture, WhatsApp/email automation, sales assignment, and an 8-stage sales lifecycle.</div>
+      <div class="proj-tags"><span class="proj-tag">Odoo 19</span><span class="proj-tag">n8n</span><span class="proj-tag">Workflow Automation</span><span class="proj-tag">CRM</span></div>
+      <div class="proj-ft"><span class="proj-meta">CK Labs Initiative</span><span class="proj-meta">Documented Concept</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Creative & Edge" data-status="Built">
+      <div class="proj-top"><span class="proj-cat">Creative &amp; Edge</span><span class="status-pill st-built">Built</span></div>
+      <div class="proj-name">Game Prompt Studio</div>
+      <div class="proj-desc">AI-assisted game concept, narrative, world-building, and structured prompt generation toolkit.</div>
+      <div class="proj-tags"><span class="proj-tag">Creative AI</span><span class="proj-tag">Game Design</span><span class="proj-tag">Python</span></div>
+      <div class="proj-ft"><a href="https://github.com/chanduff444-dot/CHANDU_GAME_PROMPT_STUDIO" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub →</a><span class="proj-meta">Creative Computing</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Creative & Edge" data-status="Research / Planned">
+      <div class="proj-top"><span class="proj-cat">Creative &amp; Edge</span><span class="status-pill st-research">Research / Planned</span></div>
+      <div class="proj-name">Aegis Survival</div>
+      <div class="proj-desc">Explored Unity-based open-world AI survival game concept featuring first-person and third-person gameplay mechanics.</div>
+      <div class="proj-tags"><span class="proj-tag">Unity</span><span class="proj-tag">Game AI</span><span class="proj-tag">Open World</span></div>
+      <div class="proj-ft"><span class="proj-meta">Research Direction</span><span class="proj-meta">Interactive Worlds</span></div>
+    </div>
+
+    <div class="proj-card" data-cat="Creative & Edge" data-status="Research / Planned">
+      <div class="proj-top"><span class="proj-cat">Creative &amp; Edge</span><span class="status-pill st-research">Research / Planned</span></div>
+      <div class="proj-name">Edge AI / TinyML Research</div>
+      <div class="proj-desc">Research into synthetic datasets, lightweight ML training, INT8 quantization, and deploying compact models on ARM processors and embedded platforms.</div>
+      <div class="proj-tags"><span class="proj-tag">TinyML</span><span class="proj-tag">INT8 Quantization</span><span class="proj-tag">ARM</span><span class="proj-tag">Edge AI</span></div>
+      <div class="proj-ft"><span class="proj-meta">Research Direction</span><span class="proj-meta">Embedded ML</span></div>
+    </div>
+
+  </div>
+
+  <div class="proj-more fade" data-d="2">
+    <a href="https://github.com/chanduff444-dot?tab=repositories" target="_blank" rel="noopener noreferrer">Explore all 19 public repositories on GitHub →</a>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills-sec">
+  <div class="sec-hd fade">
+    <div>
+      <div class="sec-label">Technical Ecosystem</div>
+      <div class="sec-title">Skills &amp; Stack</div>
+    </div>
+    <div class="sec-count">11 Domains</div>
+  </div>
+  <div class="skills-grid fade" data-d="1">
+    <div class="skill-card">
+      <div class="skill-dom">01 · Programming</div>
+      <div class="skill-list"><span class="skill-item">Python</span><span class="skill-item">Java</span><span class="skill-item">C</span><span class="skill-item">C++</span><span class="skill-item">JavaScript</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">02 · AI / ML</div>
+      <div class="skill-list"><span class="skill-item">PyTorch</span><span class="skill-item">TensorFlow</span><span class="skill-item">Scikit-learn</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">03 · LLMs</div>
+      <div class="skill-list"><span class="skill-item">Ollama</span><span class="skill-item">llama.cpp</span><span class="skill-item">Hugging Face</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">04 · RAG</div>
+      <div class="skill-list"><span class="skill-item">ChromaDB</span><span class="skill-item">BM25</span><span class="skill-item">Embeddings</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">05 · Backend</div>
+      <div class="skill-list"><span class="skill-item">FastAPI</span><span class="skill-item">Node.js</span><span class="skill-item">Express</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">06 · Frontend</div>
+      <div class="skill-list"><span class="skill-item">React</span><span class="skill-item">Streamlit</span><span class="skill-item">Tailwind CSS</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">07 · Databases</div>
+      <div class="skill-list"><span class="skill-item">PostgreSQL</span><span class="skill-item">SQLite</span><span class="skill-item">MongoDB</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">08 · Automation</div>
+      <div class="skill-list"><span class="skill-item">n8n</span><span class="skill-item">Odoo</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">09 · Systems</div>
+      <div class="skill-list"><span class="skill-item">Linux</span><span class="skill-item">WSL</span><span class="skill-item">Docker</span><span class="skill-item">NS-3</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">10 · Edge AI</div>
+      <div class="skill-list"><span class="skill-item">ARM</span><span class="skill-item">TinyML</span><span class="skill-item">INT8 Quantization</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-dom">11 · Creative Development</div>
+      <div class="skill-list"><span class="skill-item">Unity</span><span class="skill-item">Blender</span><span class="skill-item">FFmpeg</span></div>
     </div>
   </div>
 </div>
@@ -695,34 +1108,44 @@ footer{
 <div class="section" id="building-sec">
   <div class="building-layout">
     <div class="fade">
-      <div class="sec-label">Status — 2025</div>
+      <div class="sec-label">Status — 2026</div>
       <div class="bl-title">Currently<br/>Building</div>
-      <div class="bl-sub">Active projects pushing the boundaries of offline and autonomous AI systems.</div>
+      <div class="bl-sub">Active CK Labs initiatives advancing offline intelligence, agentic workflows, and applied AI systems.</div>
     </div>
     <div class="fade" data-d="1">
       <div class="bl-items">
         <div class="bi">
           <div class="bi-dot-wrap"><div class="bi-dot"></div></div>
           <div>
-            <div class="bi-name">New AI Project</div>
-            <div class="bi-desc">Working on something that pushes the boundaries of intelligent systems. Details dropping soon.</div>
-            <div class="bi-badge">Coming Soon</div>
+            <div class="bi-name">CK Labs Nomad</div>
+            <div class="bi-desc">Portable, 100% offline AI &amp; field intelligence system with Ollama, llama.cpp, quantized GGUF models, and hybrid vector + BM25 RAG.</div>
+            <div class="bi-badge">In Development</div>
+            <a href="https://github.com/chanduff444-dot/CK_labs-nomad" target="_blank" rel="noopener noreferrer" class="proj-link" style="margin-left:10px;">CK_labs-nomad →</a>
           </div>
         </div>
         <div class="bi">
           <div class="bi-dot-wrap"><div class="bi-dot"></div></div>
           <div>
-            <div class="bi-name">AI Studio OS — V2</div>
-            <div class="bi-desc">Smarter multi-LLM routing, better RAG retrieval, expanded prompt-to-app pipeline. Faster and more capable.</div>
-            <div class="bi-badge">In Progress</div>
+            <div class="bi-name">CK Labs Studio (18 Modules)</div>
+            <div class="bi-desc">Integrated offline-first AI workspace uniting Core Intelligence, Data &amp; OLAP Ops, CS Theory &amp; Simulation, Video Studio, and System DevTools.</div>
+            <div class="bi-badge">In Development</div>
           </div>
         </div>
         <div class="bi">
           <div class="bi-dot-wrap"><div class="bi-dot"></div></div>
           <div>
-            <div class="bi-name">NexHire — Scaling</div>
-            <div class="bi-desc">Refining the interview AI, growing the platform, building toward full product launch.</div>
-            <div class="bi-badge">Scaling</div>
+            <div class="bi-name">Chandu AI Lab / AI OS</div>
+            <div class="bi-desc">Multi-model local intelligence ecosystem with intelligent query routing, memory management, RAG, and tool execution.</div>
+            <div class="bi-badge">In Development</div>
+            <a href="https://github.com/chanduff444-dot/CHANDU_AI_LAB" target="_blank" rel="noopener noreferrer" class="proj-link" style="margin-left:10px;">CHANDU_AI_LAB →</a>
+          </div>
+        </div>
+        <div class="bi">
+          <div class="bi-dot-wrap"><div class="bi-dot"></div></div>
+          <div>
+            <div class="bi-name">Agentic Hospital AI / PRM</div>
+            <div class="bi-desc">FastAPI, PostgreSQL, and React patient registration and appointment platform with agentic workflows, compliance, consent, and audit logging.</div>
+            <div class="bi-badge">In Development</div>
           </div>
         </div>
       </div>
@@ -765,12 +1188,12 @@ footer{
   <div class="fade">
     <div class="ct-label">Contact</div>
     <div class="ct-title">Let's build something together</div>
-    <div class="ct-sub">Open to research, collaborations &amp; startup ideas · Chennai, India</div>
+    <div class="ct-sub">Open to research, collaborations &amp; applied AI projects · Chennai, India</div>
   </div>
   <div class="ct-links fade" data-d="1">
     <a href="mailto:chanduff444@gmail.com" class="ct-link">📧 Email</a>
-    <a href="https://linkedin.com" target="_blank" class="ct-link">💼 LinkedIn</a>
-    <a href="https://github.com" target="_blank" class="ct-link">🐙 GitHub</a>
+    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="ct-link">💼 LinkedIn</a>
+    <a href="https://github.com/chanduff444-dot?tab=repositories" target="_blank" rel="noopener noreferrer" class="ct-link">🐙 GitHub</a>
   </div>
 </div>
 
@@ -779,9 +1202,9 @@ footer{
 <footer>
   <div class="ft-left">
     <div class="ft-mark">CK</div>
-    <span class="ft-copy">© 2025 Chandrajit Kamalakkannan</span>
+    <span class="ft-copy">© 2026 Chandrajit Kamalakkannan · CK Labs</span>
   </div>
-  <div class="ft-right">Chennai, India · CSE AIML · Vel Tech</div>
+  <div class="ft-right">Chennai, India · B.Tech CSE (AIML) · Vel Tech</div>
 </footer>
 
 <!-- WORLD OVERLAY -->
@@ -798,14 +1221,50 @@ footer{
 
 <script>
 // CURSOR
-const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
-(function tick(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);})();
-document.querySelectorAll('a,button,.vc,.bi,.ct-link,.feat').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
-});
+if(window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+  (function tick(){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);})();
+  document.querySelectorAll('a,button,.vc,.bi,.ct-link,.proj-card,.proj-link,.filter-btn,.studio-card,.dir-card,.skill-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
+  });
+}
+
+// PROJECT FILTERS
+(function(){
+  let activeCat='all', activeStatus='all';
+  const cards=Array.from(document.querySelectorAll('#projects-grid .proj-card'));
+  const showingEl=document.getElementById('proj-showing');
+  function applyFilters(){
+    let shown=0;
+    cards.forEach(c=>{
+      const matchCat=activeCat==='all'||c.dataset.cat===activeCat;
+      const matchStatus=activeStatus==='all'||c.dataset.status===activeStatus;
+      const vis=matchCat&&matchStatus;
+      c.classList.toggle('is-hidden',!vis);
+      if(vis)shown++;
+    });
+    if(showingEl)showingEl.textContent=`Showing ${shown} of ${cards.length} projects`;
+  }
+  document.querySelectorAll('#cat-filters .filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('#cat-filters .filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat=btn.dataset.cat||'all';
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('#status-filters .filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('#status-filters .filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      activeStatus=btn.dataset.status||'all';
+      applyFilters();
+    });
+  });
+})();
 
 // FADE
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.07});
@@ -825,17 +1284,54 @@ function openWorld(){
   let p=0;
   const iv=setInterval(()=>{p+=Math.random()*14+6;if(p>=90){p=90;clearInterval(iv);}fill.style.width=p+'%';},160);
   if(!loaded){
-    fr.onload=()=>{clearInterval(iv);fill.style.width='100%';setTimeout(()=>ld.classList.add('out'),500);loaded=true;};
+    fr.onload=()=>{clearInterval(iv);fill.style.width='100%';setTimeout(()=>{ld.classList.add('out');fr.focus();},500);loaded=true;};
     fr.src='chandu-world-v6.html';
   } else {
-    clearInterval(iv);fill.style.width='100%';setTimeout(()=>ld.classList.add('out'),300);
+    clearInterval(iv);fill.style.width='100%';setTimeout(()=>{ld.classList.add('out');fr.focus();},300);
   }
 }
 function closeWorld(){
   document.getElementById('world-overlay').classList.remove('active');
   document.body.classList.remove('world-open');
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorld();});
+const WORLD_KEYS=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space']);
+document.addEventListener('keydown',e=>{
+  const ov=document.getElementById('world-overlay');
+  if(!ov.classList.contains('active'))return;
+  if(e.key==='Escape'){closeWorld();return;}
+  if((e.code==='KeyV'||e.code==='KeyC')&&!e.repeat){
+    e.preventDefault();
+    const fr=document.getElementById('world-frame');
+    if(fr&&fr.contentWindow)fr.contentWindow.postMessage({type:'world-cam-toggle'},'*');
+    return;
+  }
+  if(e.code==='KeyT'&&!e.repeat){
+    e.preventDefault();
+    const fr=document.getElementById('world-frame');
+    if(fr&&fr.contentWindow)fr.contentWindow.postMessage({type:'world-time-toggle'},'*');
+    return;
+  }
+  if((e.code==='KeyE'||e.code==='KeyF')&&!e.repeat){
+    e.preventDefault();
+    const fr=document.getElementById('world-frame');
+    if(fr&&fr.contentWindow)fr.contentWindow.postMessage({type:'world-interact'},'*');
+    return;
+  }
+  if(WORLD_KEYS.has(e.code)){
+    e.preventDefault();
+    const fr=document.getElementById('world-frame');
+    if(fr&&fr.contentWindow)fr.contentWindow.postMessage({type:'world-key',down:true,code:e.code},'*');
+  }
+});
+document.addEventListener('keyup',e=>{
+  const ov=document.getElementById('world-overlay');
+  if(!ov.classList.contains('active'))return;
+  if(WORLD_KEYS.has(e.code)){
+    const fr=document.getElementById('world-frame');
+    if(fr&&fr.contentWindow)fr.contentWindow.postMessage({type:'world-key',down:false,code:e.code},'*');
+  }
+});
+window.addEventListener('message',e=>{if(e.data==='close-world')closeWorld();});
 </script>
 </body>
 </html>
